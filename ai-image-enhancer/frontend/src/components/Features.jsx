@@ -15,6 +15,10 @@ const FEATURES = [
     title: 'Local processing',
     text: 'Your images are processed on your machine through the local backend — no cloud upload required.',
   },
+  {
+    title: 'Aspect ratio crop',
+    text: 'Crop to 1:1, 16:9, 9:16, and more for social posts, stories, or print — then download instantly.',
+  },
 ]
 
 function Features() {

@@ -20,13 +20,16 @@ function Header() {
           <a href="#enhance" className="hidden hover:text-indigo-600 sm:inline">
             Enhance
           </a>
+          <a href="#ratio" className="hover:text-indigo-600">
+            Ratio
+          </a>
           <a href="#how-it-works" className="hidden hover:text-indigo-600 md:inline">
             How it works
           </a>
           <a href="#features" className="hidden hover:text-indigo-600 md:inline">
             Features
           </a>
-          <a href="#contact" className="hover:text-indigo-600">
+          <a href="#contact" className="hidden hover:text-indigo-600 sm:inline">
             Contact
           </a>
         </nav>

@@ -27,6 +27,9 @@ function Footer() {
           <a href="#enhance" className="hover:text-indigo-600">
             Enhance
           </a>
+          <a href="#ratio" className="hover:text-indigo-600">
+            Ratio
+          </a>
           <a href="#how-it-works" className="hover:text-indigo-600">
             How it works
           </a>

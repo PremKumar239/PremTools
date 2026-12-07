@@ -7,6 +7,7 @@ import Button from './components/Button'
 import LoadingState from './components/LoadingState'
 import HowItWorks from './components/HowItWorks'
 import Features from './components/Features'
+import RatioEditor from './components/RatioEditor'
 import { checkHealth, enhanceImage } from './services/api'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png']
@@ -202,8 +203,8 @@ function App() {
             <a href="#enhance">
               <Button>Start enhancing</Button>
             </a>
-            <a href="#how-it-works">
-              <Button variant="secondary">See how it works</Button>
+            <a href="#ratio">
+              <Button variant="secondary">Edit image ratio</Button>
             </a>
           </div>
         </section>
@@ -366,6 +367,15 @@ function App() {
               </div>
             </div>
           </section>
+
+          <RatioEditor
+            sharedImageUrl={enhancedUrl || previewUrl}
+            sharedFileName={
+              enhancedUrl
+                ? getEnhancedFilename(selectedFile?.name || 'image.png')
+                : selectedFile?.name || 'image.png'
+            }
+          />
 
           <HowItWorks />
           <Features />
