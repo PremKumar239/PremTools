@@ -11,6 +11,7 @@ const RATIO_OPTIONS = [
   { id: '9:16', label: '9:16 · Story', value: [9, 16] },
   { id: '3:2', label: '3:2', value: [3, 2] },
   { id: '2:3', label: '2:3', value: [2, 3] },
+  { id: 'custom', label: 'Custom', value: 'custom' },
 ]
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png']
@@ -35,10 +36,10 @@ function computeCropBox(width, height, ratio, offsetX, offsetY) {
 
   if (current > target) {
     cropHeight = height
-    cropWidth = Math.round(height * target)
+    cropWidth = Math.max(1, Math.round(height * target))
   } else {
     cropWidth = width
-    cropHeight = Math.round(width / target)
+    cropHeight = Math.max(1, Math.round(width / target))
   }
 
   const maxX = Math.max(0, width - cropWidth)
@@ -49,11 +50,31 @@ function computeCropBox(width, height, ratio, offsetX, offsetY) {
   return { x, y, width: cropWidth, height: cropHeight }
 }
 
+function parseCustomRatio(horizontal, vertical) {
+  const rw = Number(horizontal)
+  const rh = Number(vertical)
+  if (!Number.isFinite(rw) || !Number.isFinite(rh) || rw <= 0 || rh <= 0) {
+    return null
+  }
+  return [rw, rh]
+}
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const image = new Image()
+    image.onload = () => resolve(image)
+    image.onerror = () => reject(new Error('Unable to load the image for cropping.'))
+    image.src = src
+  })
+}
+
 function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
   const [localFile, setLocalFile] = useState(null)
   const [localUrl, setLocalUrl] = useState(null)
   const [useShared, setUseShared] = useState(Boolean(sharedImageUrl))
   const [ratioId, setRatioId] = useState('1:1')
+  const [customHorizontal, setCustomHorizontal] = useState('5')
+  const [customVertical, setCustomVertical] = useState('4')
   const [offsetX, setOffsetX] = useState(50)
   const [offsetY, setOffsetY] = useState(50)
   const [naturalSize, setNaturalSize] = useState(null)
@@ -63,7 +84,15 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
   const [isApplying, setIsApplying] = useState(false)
 
   const activeUrl = useShared && sharedImageUrl ? sharedImageUrl : localUrl
-  const selectedRatio = RATIO_OPTIONS.find((option) => option.id === ratioId) || RATIO_OPTIONS[0]
+
+  const activeRatio = useMemo(() => {
+    if (ratioId === 'original') return null
+    if (ratioId === 'custom') {
+      return parseCustomRatio(customHorizontal, customVertical)
+    }
+    const option = RATIO_OPTIONS.find((item) => item.id === ratioId)
+    return Array.isArray(option?.value) ? option.value : null
+  }, [ratioId, customHorizontal, customVertical])
 
   useEffect(() => {
     if (sharedImageUrl) {
@@ -96,15 +125,44 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
     setNaturalSize(null)
     setOffsetX(50)
     setOffsetY(50)
-  }, [activeUrl, ratioId])
+    setErrorMessage('')
+
+    if (!activeUrl) return undefined
+
+    let cancelled = false
+    loadImage(activeUrl)
+      .then((image) => {
+        if (!cancelled) {
+          setNaturalSize({
+            width: image.naturalWidth,
+            height: image.naturalHeight,
+          })
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setErrorMessage('Unable to load the selected image.')
+        }
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [activeUrl])
+
+  useEffect(() => {
+    setCroppedUrl((previous) => {
+      if (previous) URL.revokeObjectURL(previous)
+      return null
+    })
+    setCroppedSize(null)
+  }, [ratioId, customHorizontal, customVertical, offsetX, offsetY])
 
   const cropPreviewStyle = useMemo(() => {
-    if (!selectedRatio.value) {
-      return { aspectRatio: 'auto' }
-    }
-    const [rw, rh] = selectedRatio.value
+    if (!activeRatio) return { aspectRatio: 'auto' }
+    const [rw, rh] = activeRatio
     return { aspectRatio: `${rw} / ${rh}` }
-  }, [selectedRatio])
+  }, [activeRatio])
 
   const handleLocalSelect = (file) => {
     if (!file) return
@@ -129,7 +187,15 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
   }
 
   const applyRatio = async () => {
-    if (!activeUrl || !naturalSize) return
+    if (!activeUrl) {
+      setErrorMessage('Upload or enhance an image first.')
+      return
+    }
+
+    if (ratioId === 'custom' && !activeRatio) {
+      setErrorMessage('Enter valid custom ratio numbers greater than 0.')
+      return
+    }
 
     setIsApplying(true)
     setErrorMessage('')
@@ -139,10 +205,14 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
       const crop = computeCropBox(
         image.naturalWidth,
         image.naturalHeight,
-        selectedRatio.value,
+        activeRatio,
         offsetX,
         offsetY,
       )
+
+      if (crop.width < 1 || crop.height < 1) {
+        throw new Error('Crop size is too small. Try a different ratio.')
+      }
 
       const canvas = document.createElement('canvas')
       canvas.width = crop.width
@@ -165,13 +235,10 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
       )
 
       const blob = await new Promise((resolve, reject) => {
-        canvas.toBlob(
-          (result) => {
-            if (result) resolve(result)
-            else reject(new Error('Failed to create cropped image.'))
-          },
-          'image/png',
-        )
+        canvas.toBlob((result) => {
+          if (result) resolve(result)
+          else reject(new Error('Failed to create cropped image.'))
+        }, 'image/png')
       })
 
       const url = URL.createObjectURL(blob)
@@ -180,6 +247,10 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
         return url
       })
       setCroppedSize({ width: crop.width, height: crop.height })
+      setNaturalSize({
+        width: image.naturalWidth,
+        height: image.naturalHeight,
+      })
     } catch (error) {
       setErrorMessage(
         error instanceof Error ? error.message : 'Unable to apply ratio. Please try again.',
@@ -190,15 +261,24 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
   }
 
   const handleDownload = () => {
-    if (!croppedUrl) return
+    if (!croppedUrl) {
+      setErrorMessage('Apply crop first, then download.')
+      return
+    }
+
     const baseName = useShared
       ? sharedFileName
       : localFile?.name || 'image.png'
     const dotIndex = baseName.lastIndexOf('.')
     const stem = dotIndex === -1 ? baseName : baseName.slice(0, dotIndex)
+    const ratioLabel =
+      ratioId === 'custom'
+        ? `${customHorizontal}x${customVertical}`
+        : ratioId.replace(':', 'x')
+
     const link = document.createElement('a')
     link.href = croppedUrl
-    link.download = `${stem}_${ratioId.replace(':', 'x')}.png`
+    link.download = `${stem}_${ratioLabel}.png`
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -211,7 +291,7 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
           Edit image ratio
         </h2>
         <p className="mt-2 text-slate-600">
-          Crop to a social or print aspect ratio. Use your enhanced result, or upload another photo.
+          Crop to a social or custom aspect ratio. Use your enhanced result, or upload another photo.
         </p>
       </div>
 
@@ -233,7 +313,10 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
           </Button>
           <Button
             variant={!useShared ? 'primary' : 'secondary'}
-            onClick={() => setUseShared(false)}
+            onClick={() => {
+              setErrorMessage('')
+              setUseShared(false)
+            }}
           >
             Upload for ratio edit
           </Button>
@@ -288,7 +371,7 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
                   })
                 }}
               />
-              {selectedRatio.value ? (
+              {activeRatio ? (
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-4">
                   <div
                     className="max-h-full max-w-full border-2 border-white/90 shadow-[0_0_0_9999px_rgba(15,23,42,0.45)]"
@@ -345,7 +428,10 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
               <button
                 key={option.id}
                 type="button"
-                onClick={() => setRatioId(option.id)}
+                onClick={() => {
+                  setRatioId(option.id)
+                  setErrorMessage('')
+                }}
                 className={`rounded-xl px-3 py-2 text-sm font-medium transition ${
                   ratioId === option.id
                     ? 'bg-indigo-600 text-white'
@@ -358,34 +444,72 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
           </div>
         </div>
 
-        {selectedRatio.value ? (
+        {ratioId === 'custom' ? (
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="text-sm font-medium text-slate-700">
-              Horizontal position
+              Horizontal ratio
               <input
-                type="range"
-                min="0"
-                max="100"
-                value={offsetX}
-                onChange={(event) => setOffsetX(Number(event.target.value))}
-                className="mt-2 w-full accent-indigo-600"
+                type="number"
+                min="0.1"
+                step="0.1"
+                value={customHorizontal}
+                onChange={(event) => setCustomHorizontal(event.target.value)}
+                className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                placeholder="e.g. 5"
               />
             </label>
             <label className="text-sm font-medium text-slate-700">
-              Vertical position
+              Vertical ratio
               <input
-                type="range"
-                min="0"
-                max="100"
-                value={offsetY}
-                onChange={(event) => setOffsetY(Number(event.target.value))}
-                className="mt-2 w-full accent-indigo-600"
+                type="number"
+                min="0.1"
+                step="0.1"
+                value={customVertical}
+                onChange={(event) => setCustomVertical(event.target.value)}
+                className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                placeholder="e.g. 4"
               />
             </label>
+            <p className="sm:col-span-2 text-sm text-slate-500">
+              Example: horizontal 5 and vertical 4 creates a 5:4 crop.
+            </p>
           </div>
+        ) : null}
+
+        {activeRatio || ratioId === 'original' ? (
+          activeRatio ? (
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="text-sm font-medium text-slate-700">
+                Horizontal position
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={offsetX}
+                  onChange={(event) => setOffsetX(Number(event.target.value))}
+                  className="mt-2 w-full accent-indigo-600"
+                />
+              </label>
+              <label className="text-sm font-medium text-slate-700">
+                Vertical position
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={offsetY}
+                  onChange={(event) => setOffsetY(Number(event.target.value))}
+                  className="mt-2 w-full accent-indigo-600"
+                />
+              </label>
+            </div>
+          ) : (
+            <p className="text-sm text-slate-500">
+              Original keeps the full image without cropping.
+            </p>
+          )
         ) : (
-          <p className="text-sm text-slate-500">
-            Original keeps the full image without cropping.
+          <p className="text-sm text-amber-700">
+            Enter custom horizontal and vertical values greater than 0.
           </p>
         )}
 
@@ -393,7 +517,7 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
           <Button variant="ghost" onClick={clearLocal} disabled={!localFile && !croppedUrl}>
             Clear
           </Button>
-          <Button onClick={applyRatio} disabled={!activeUrl || !naturalSize || isApplying}>
+          <Button onClick={applyRatio} disabled={!activeUrl || isApplying}>
             {isApplying ? 'Cropping...' : 'Apply crop'}
           </Button>
           <Button variant="secondary" onClick={handleDownload} disabled={!croppedUrl}>
@@ -403,15 +527,6 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
       </div>
     </section>
   )
-}
-
-function loadImage(src) {
-  return new Promise((resolve, reject) => {
-    const image = new Image()
-    image.onload = () => resolve(image)
-    image.onerror = () => reject(new Error('Unable to load the image for cropping.'))
-    image.src = src
-  })
 }
 
 export default RatioEditor
