@@ -7,11 +7,8 @@ import Button from './components/Button'
 import LoadingState from './components/LoadingState'
 import HowItWorks from './components/HowItWorks'
 import Features from './components/Features'
-import RatioEditor from './components/RatioEditor'
-import FormatConverter from './components/FormatConverter'
-import BackgroundRemover from './components/BackgroundRemover'
-import ImageCompressor from './components/ImageCompressor'
-import WatermarkRemover from './components/WatermarkRemover'
+import ImageTools from './components/ImageTools'
+import PdfTools from './components/PdfTools'
 import { checkHealth, enhanceImage } from './services/api'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png']
@@ -186,6 +183,170 @@ function App() {
   }
 
   const backendReady = backendStatus === 'connected' && realesrganLoaded !== false
+  const sharedImageUrl = enhancedUrl || previewUrl
+  const sharedFileName = enhancedUrl
+    ? getEnhancedFilename(selectedFile?.name || 'image.png')
+    : selectedFile?.name || 'image.png'
+
+  const enhancePanel = (
+    <section id="enhance" className="scroll-mt-24 space-y-6">
+      <div>
+        <h3 className="text-xl font-bold text-slate-900 sm:text-2xl">
+          Enhance workspace
+        </h3>
+        <p className="mt-2 text-slate-600">
+          Upload an image, choose a scale, convert, then download.
+        </p>
+      </div>
+
+      {backendStatus === 'offline' ? (
+        <div
+          className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          role="alert"
+        >
+          Backend is offline. Start it with:
+          {' '}
+          <code className="rounded bg-white px-1.5 py-0.5 text-xs">
+            python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload
+          </code>
+          {' '}
+          from the backend folder.
+        </div>
+      ) : null}
+
+      {backendStatus === 'connected' && realesrganLoaded === false ? (
+        <div
+          className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+          role="alert"
+        >
+          Real-ESRGAN weights are missing. Run
+          {' '}
+          <code className="rounded bg-white px-1.5 py-0.5 text-xs">
+            python scripts/download_realesrgan.py
+          </code>
+          , then restart the backend.
+        </div>
+      ) : null}
+
+      <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <UploadArea
+          onImageSelect={handleImageSelect}
+          accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+          disabled={isEnhancing}
+        />
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500">
+          <p>Supported formats: {ACCEPTED_FORMATS}</p>
+          {selectedFile ? (
+            <p>
+              {selectedFile.name}
+              {selectedFile.size ? ` · ${formatBytes(selectedFile.size)}` : ''}
+            </p>
+          ) : null}
+        </div>
+
+        {errorMessage ? (
+          <p
+            className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+            role="alert"
+          >
+            {errorMessage}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <ImagePreview
+          src={previewUrl}
+          alt="Selected image preview"
+          label="Original Image"
+          sizeLabel={
+            originalSize ? `${originalSize.width} × ${originalSize.height}` : ''
+          }
+          emptyText="Upload a photo to see the original preview"
+          onImageLoad={setOriginalSize}
+        />
+
+        <div className="space-y-2">
+          <p className="text-sm font-semibold text-slate-700">
+            Enhanced Result
+            {enhancedSize ? (
+              <span className="ml-2 font-normal text-slate-500">
+                {enhancedSize.width} × {enhancedSize.height}
+              </span>
+            ) : null}
+          </p>
+
+          {isEnhancing ? (
+            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-indigo-300 bg-indigo-50 sm:h-80">
+              <LoadingState
+                message="Enhancing with Real-ESRGAN..."
+                detail={`This can take 30–90 seconds on CPU. Elapsed: ${elapsedSeconds}s`}
+              />
+            </div>
+          ) : enhancedUrl ? (
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+              <img
+                src={enhancedUrl}
+                alt="Enhanced image"
+                className="max-h-96 w-full object-contain"
+                onLoad={(event) => {
+                  setEnhancedSize({
+                    width: event.currentTarget.naturalWidth,
+                    height: event.currentTarget.naturalHeight,
+                  })
+                }}
+              />
+            </div>
+          ) : (
+            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 sm:h-80">
+              <p className="px-4 text-center text-sm text-slate-500">
+                Click Convert Image to upscale and restore detail
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-6">
+        <label className="flex items-center gap-3 text-sm font-medium text-slate-700">
+          Scale factor
+          <select
+            value={scaleFactor}
+            onChange={(event) => setScaleFactor(Number(event.target.value))}
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            disabled={isEnhancing}
+          >
+            <option value={2}>2x · faster</option>
+            <option value={3}>3x</option>
+            <option value={4}>4x · best detail</option>
+          </select>
+        </label>
+
+        <div className="flex flex-wrap gap-3">
+          <Button
+            variant="ghost"
+            onClick={handleReset}
+            disabled={(!previewUrl && !enhancedUrl) || isEnhancing}
+          >
+            Clear
+          </Button>
+          <Button
+            onClick={handleEnhance}
+            disabled={!previewUrl || isEnhancing || !backendReady}
+          >
+            {isEnhancing ? 'Converting...' : 'Convert Image'}
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={handleDownload}
+            disabled={!enhancedUrl || isEnhancing}
+          >
+            Download Result
+          </Button>
+        </div>
+      </div>
+    </section>
+  )
 
   return (
     <div id="top" className="flex min-h-screen flex-col bg-slate-50">
@@ -194,240 +355,32 @@ function App() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
         <section className="mb-10 overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-indigo-50/40 to-slate-100 px-6 py-10 shadow-sm sm:px-10">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-indigo-600">
-            Local AI photo enhancer
+            PremTools suite
           </p>
           <h1 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            AI Image Quality Enhancer
+            Image & PDF Tools
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Upload a photo, upscale it with Real-ESRGAN, and download a sharper
-            result — right in your browser.
+            Enhance photos, edit ratios, convert formats, and run a full set of PDF utilities — all in one place.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#enhance">
-              <Button>Start enhancing</Button>
+            <a href="#image-tools">
+              <Button>Image Tools</Button>
             </a>
-            <a href="#ratio">
-              <Button variant="secondary">Edit image ratio</Button>
-            </a>
-            <a href="#convert-format">
-              <Button variant="secondary">Convert format</Button>
-            </a>
-            <a href="#background-remover">
-              <Button variant="secondary">Remove background</Button>
-            </a>
-            <a href="#image-compressor">
-              <Button variant="secondary">Compress image</Button>
-            </a>
-            <a href="#watermark-remover">
-              <Button variant="secondary">Remove watermark</Button>
+            <a href="#pdf-tools">
+              <Button variant="secondary">PDF Tools</Button>
             </a>
           </div>
         </section>
 
         <div className="space-y-14">
-          <section id="enhance" className="scroll-mt-24 space-y-6">
-            <div>
-              <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
-                Enhance workspace
-              </h2>
-              <p className="mt-2 text-slate-600">
-                Upload an image, choose a scale, convert, then download.
-              </p>
-            </div>
-
-            {backendStatus === 'offline' ? (
-              <div
-                className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
-                role="alert"
-              >
-                Backend is offline. Start it with:
-                {' '}
-                <code className="rounded bg-white px-1.5 py-0.5 text-xs">
-                  python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload
-                </code>
-                {' '}
-                from the backend folder.
-              </div>
-            ) : null}
-
-            {backendStatus === 'connected' && realesrganLoaded === false ? (
-              <div
-                className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
-                role="alert"
-              >
-                Real-ESRGAN weights are missing. Run
-                {' '}
-                <code className="rounded bg-white px-1.5 py-0.5 text-xs">
-                  python scripts/download_realesrgan.py
-                </code>
-                , then restart the backend.
-              </div>
-            ) : null}
-
-            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-              <UploadArea
-                onImageSelect={handleImageSelect}
-                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-                disabled={isEnhancing}
-              />
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500">
-                <p>Supported formats: {ACCEPTED_FORMATS}</p>
-                {selectedFile ? (
-                  <p>
-                    {selectedFile.name}
-                    {selectedFile.size ? ` · ${formatBytes(selectedFile.size)}` : ''}
-                  </p>
-                ) : null}
-              </div>
-
-              {errorMessage ? (
-                <p
-                  className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
-                  role="alert"
-                >
-                  {errorMessage}
-                </p>
-              ) : null}
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-2">
-              <ImagePreview
-                src={previewUrl}
-                alt="Selected image preview"
-                label="Original Image"
-                sizeLabel={
-                  originalSize ? `${originalSize.width} × ${originalSize.height}` : ''
-                }
-                emptyText="Upload a photo to see the original preview"
-                onImageLoad={setOriginalSize}
-              />
-
-              <div className="space-y-2">
-                <p className="text-sm font-semibold text-slate-700">
-                  Enhanced Result
-                  {enhancedSize ? (
-                    <span className="ml-2 font-normal text-slate-500">
-                      {enhancedSize.width} × {enhancedSize.height}
-                    </span>
-                  ) : null}
-                </p>
-
-                {isEnhancing ? (
-                  <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-indigo-300 bg-indigo-50 sm:h-80">
-                    <LoadingState
-                      message="Enhancing with Real-ESRGAN..."
-                      detail={`This can take 30–90 seconds on CPU. Elapsed: ${elapsedSeconds}s`}
-                    />
-                  </div>
-                ) : enhancedUrl ? (
-                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
-                    <img
-                      src={enhancedUrl}
-                      alt="Enhanced image"
-                      className="max-h-96 w-full object-contain"
-                      onLoad={(event) => {
-                        setEnhancedSize({
-                          width: event.currentTarget.naturalWidth,
-                          height: event.currentTarget.naturalHeight,
-                        })
-                      }}
-                    />
-                  </div>
-                ) : (
-                  <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 sm:h-80">
-                    <p className="px-4 text-center text-sm text-slate-500">
-                      Click Convert Image to upscale and restore detail
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-6">
-              <label className="flex items-center gap-3 text-sm font-medium text-slate-700">
-                Scale factor
-                <select
-                  value={scaleFactor}
-                  onChange={(event) => setScaleFactor(Number(event.target.value))}
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
-                  disabled={isEnhancing}
-                >
-                  <option value={2}>2x · faster</option>
-                  <option value={3}>3x</option>
-                  <option value={4}>4x · best detail</option>
-                </select>
-              </label>
-
-              <div className="flex flex-wrap gap-3">
-                <Button
-                  variant="ghost"
-                  onClick={handleReset}
-                  disabled={(!previewUrl && !enhancedUrl) || isEnhancing}
-                >
-                  Clear
-                </Button>
-                <Button
-                  onClick={handleEnhance}
-                  disabled={!previewUrl || isEnhancing || !backendReady}
-                >
-                  {isEnhancing ? 'Converting...' : 'Convert Image'}
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={handleDownload}
-                  disabled={!enhancedUrl || isEnhancing}
-                >
-                  Download Result
-                </Button>
-              </div>
-            </div>
-          </section>
-
-          <RatioEditor
-            sharedImageUrl={enhancedUrl || previewUrl}
-            sharedFileName={
-              enhancedUrl
-                ? getEnhancedFilename(selectedFile?.name || 'image.png')
-                : selectedFile?.name || 'image.png'
-            }
+          <ImageTools
+            enhancePanel={enhancePanel}
+            sharedImageUrl={sharedImageUrl}
+            sharedFileName={sharedFileName}
           />
 
-          <FormatConverter
-            sharedImageUrl={enhancedUrl || previewUrl}
-            sharedFileName={
-              enhancedUrl
-                ? getEnhancedFilename(selectedFile?.name || 'image.png')
-                : selectedFile?.name || 'image.png'
-            }
-          />
-
-          <BackgroundRemover
-            sharedImageUrl={enhancedUrl || previewUrl}
-            sharedFileName={
-              enhancedUrl
-                ? getEnhancedFilename(selectedFile?.name || 'image.png')
-                : selectedFile?.name || 'image.png'
-            }
-          />
-
-          <ImageCompressor
-            sharedImageUrl={enhancedUrl || previewUrl}
-            sharedFileName={
-              enhancedUrl
-                ? getEnhancedFilename(selectedFile?.name || 'image.png')
-                : selectedFile?.name || 'image.png'
-            }
-          />
-
-          <WatermarkRemover
-            sharedImageUrl={enhancedUrl || previewUrl}
-            sharedFileName={
-              enhancedUrl
-                ? getEnhancedFilename(selectedFile?.name || 'image.png')
-                : selectedFile?.name || 'image.png'
-            }
-          />
+          <PdfTools />
 
           <HowItWorks />
           <Features />

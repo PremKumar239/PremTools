@@ -93,3 +93,51 @@ export async function removeWatermark(imageBlob, maskBlob, radius = 5) {
 
   return response.blob()
 }
+
+export async function lockPdfFile(file, password) {
+  if (!API_BASE_URL) {
+    throw new Error('VITE_API_BASE_URL is not configured')
+  }
+  const formData = new FormData()
+  formData.append('file', file)
+  formData.append('password', password)
+  const response = await fetch(`${API_BASE_URL}/api/pdf/lock`, {
+    method: 'POST',
+    body: formData,
+  })
+  if (!response.ok) {
+    let detail = `PDF lock failed with status ${response.status}`
+    try {
+      const body = await response.json()
+      if (body.detail) detail = body.detail
+    } catch {
+      // keep default
+    }
+    throw new Error(detail)
+  }
+  return response.blob()
+}
+
+export async function unlockPdfFile(file, password) {
+  if (!API_BASE_URL) {
+    throw new Error('VITE_API_BASE_URL is not configured')
+  }
+  const formData = new FormData()
+  formData.append('file', file)
+  formData.append('password', password)
+  const response = await fetch(`${API_BASE_URL}/api/pdf/unlock`, {
+    method: 'POST',
+    body: formData,
+  })
+  if (!response.ok) {
+    let detail = `PDF unlock failed with status ${response.status}`
+    try {
+      const body = await response.json()
+      if (body.detail) detail = body.detail
+    } catch {
+      // keep default
+    }
+    throw new Error(detail)
+  }
+  return response.blob()
+}

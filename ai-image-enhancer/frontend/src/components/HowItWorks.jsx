@@ -1,19 +1,19 @@
 const STEPS = [
   {
-    title: 'Upload',
-    text: 'Drop a JPG or PNG photo — blurry, small, or low quality works best.',
+    title: 'Pick a section',
+    text: 'Use Image Tools for photos or PDF Tools for documents.',
   },
   {
-    title: 'Choose scale',
-    text: 'Pick 2x, 3x, or 4x. Start with 2x for speed, use 4x for maximum detail.',
+    title: 'Choose a tool',
+    text: 'Select enhancer, converter, compressor, merger, splitter, and more.',
   },
   {
-    title: 'Convert',
-    text: 'Real-ESRGAN upscales and restores detail. CPU mode may take up to a minute.',
+    title: 'Upload & run',
+    text: 'Add your file, set options, then convert, crop, merge, or clean.',
   },
   {
     title: 'Download',
-    text: 'Save the enhanced result and compare it side by side with the original.',
+    text: 'Save the result instantly to your device.',
   },
 ]
 
@@ -23,7 +23,7 @@ function HowItWorks() {
       <div className="mb-8 max-w-2xl">
         <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">How it works</h2>
         <p className="mt-2 text-slate-600">
-          Four simple steps from a soft photo to a sharper, larger result.
+          Two tool suites, one simple workflow.
         </p>
       </div>
 

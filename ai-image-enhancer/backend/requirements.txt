@@ -12,6 +12,9 @@ numpy
 torch
 torchvision
 
+# PDF tools
+pypdf
+
 # Testing
 pytest
 httpx

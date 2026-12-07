@@ -24,23 +24,11 @@ function Footer() {
         </div>
 
         <div className="flex flex-wrap justify-center gap-4 border-t border-slate-100 pt-4 text-sm text-slate-500">
-          <a href="#enhance" className="hover:text-indigo-600">
-            Enhance
+          <a href="#image-tools" className="hover:text-indigo-600">
+            Image Tools
           </a>
-          <a href="#ratio" className="hover:text-indigo-600">
-            Ratio
-          </a>
-          <a href="#convert-format" className="hover:text-indigo-600">
-            Convert
-          </a>
-          <a href="#background-remover" className="hover:text-indigo-600">
-            BG Remove
-          </a>
-          <a href="#image-compressor" className="hover:text-indigo-600">
-            Compress
-          </a>
-          <a href="#watermark-remover" className="hover:text-indigo-600">
-            Watermark
+          <a href="#pdf-tools" className="hover:text-indigo-600">
+            PDF Tools
           </a>
           <a href="#how-it-works" className="hover:text-indigo-600">
             How it works

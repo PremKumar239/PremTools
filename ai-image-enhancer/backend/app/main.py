@@ -14,6 +14,7 @@ from app.ml_service import (
     is_realesrgan_loaded,
     remove_watermark_bytes,
 )
+from app.pdf_service import lock_pdf_bytes, unlock_pdf_bytes
 
 
 @asynccontextmanager
@@ -134,4 +135,42 @@ async def remove_watermark(
             "X-Output-Size": f"{output_size[0]}x{output_size[1]}",
             "Access-Control-Expose-Headers": "X-Output-Size",
         },
+    )
+
+
+@app.post("/api/pdf/lock")
+async def pdf_lock(
+    file: UploadFile = File(...),
+    password: str = Form(...),
+):
+    pdf_bytes = await file.read()
+    if not pdf_bytes:
+        raise HTTPException(status_code=400, detail="PDF file is required.")
+    try:
+        locked = lock_pdf_bytes(pdf_bytes, password)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return Response(
+        content=locked,
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="locked.pdf"'},
+    )
+
+
+@app.post("/api/pdf/unlock")
+async def pdf_unlock(
+    file: UploadFile = File(...),
+    password: str = Form(...),
+):
+    pdf_bytes = await file.read()
+    if not pdf_bytes:
+        raise HTTPException(status_code=400, detail="PDF file is required.")
+    try:
+        unlocked = unlock_pdf_bytes(pdf_bytes, password)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return Response(
+        content=unlocked,
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="unlocked.pdf"'},
     )

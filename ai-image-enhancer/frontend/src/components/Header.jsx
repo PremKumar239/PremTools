@@ -8,37 +8,25 @@ function Header() {
           </span>
           <span>
             <span className="block text-base font-semibold text-slate-900 sm:text-lg">
-              AI Image Quality Enhancer
+              PremTools
             </span>
             <span className="hidden text-xs text-slate-500 sm:block">
-              Photo upscaler
+              Image & PDF utilities
             </span>
           </span>
         </a>
 
         <nav className="flex items-center gap-4 text-sm font-medium text-slate-600 sm:gap-6">
-          <a href="#enhance" className="hidden hover:text-indigo-600 sm:inline">
-            Enhance
+          <a href="#image-tools" className="hover:text-indigo-600">
+            Image Tools
           </a>
-          <a href="#ratio" className="hover:text-indigo-600">
-            Ratio
+          <a href="#pdf-tools" className="hover:text-indigo-600">
+            PDF Tools
           </a>
-          <a href="#convert-format" className="hidden hover:text-indigo-600 sm:inline">
-            Convert
-          </a>
-          <a href="#background-remover" className="hidden hover:text-indigo-600 md:inline">
-            BG Remove
-          </a>
-          <a href="#image-compressor" className="hidden hover:text-indigo-600 lg:inline">
-            Compress
-          </a>
-          <a href="#watermark-remover" className="hidden hover:text-indigo-600 xl:inline">
-            Watermark
-          </a>
-          <a href="#how-it-works" className="hidden hover:text-indigo-600 2xl:inline">
+          <a href="#how-it-works" className="hidden hover:text-indigo-600 md:inline">
             How it works
           </a>
-          <a href="#features" className="hidden hover:text-indigo-600 md:inline">
+          <a href="#features" className="hidden hover:text-indigo-600 lg:inline">
             Features
           </a>
           <a href="#contact" className="hidden hover:text-indigo-600 sm:inline">
