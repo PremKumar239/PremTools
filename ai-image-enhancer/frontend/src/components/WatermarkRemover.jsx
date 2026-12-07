@@ -160,9 +160,14 @@ function WatermarkRemover({ sharedImageUrl = null, sharedFileName = 'image.png' 
   }
 
   const paintAt = (clientX, clientY) => {
+    const displayCanvas = displayCanvasRef.current
     const maskCanvas = maskCanvasRef.current
-    if (!maskCanvas) return
-    const rect = maskCanvas.getBoundingClientRect()
+    if (!displayCanvas || !maskCanvas) return
+
+    // Use the visible canvas for pointer math (mask canvas is hidden).
+    const rect = displayCanvas.getBoundingClientRect()
+    if (rect.width < 1 || rect.height < 1) return
+
     const x = ((clientX - rect.left) / rect.width) * maskCanvas.width
     const y = ((clientY - rect.top) / rect.height) * maskCanvas.height
     const context = maskCanvas.getContext('2d')
@@ -172,7 +177,7 @@ function WatermarkRemover({ sharedImageUrl = null, sharedFileName = 'image.png' 
     context.beginPath()
     context.arc(x, y, brushSize / 2, 0, Math.PI * 2)
     context.fill()
-    setHasMask(true)
+    setHasMask((alreadyPainted) => alreadyPainted || true)
     redrawDisplay()
   }
 
@@ -372,7 +377,8 @@ function WatermarkRemover({ sharedImageUrl = null, sharedFileName = 'image.png' 
         )}
 
         <p className="mt-3 text-sm text-slate-500">
-          Paint the watermark in red, then click Remove watermark. Backend must be running.
+          Step 1: click and drag on the image to paint the watermark in red.
+          Step 2: click Remove watermark. Backend must be running on port 8001.
         </p>
 
         {errorMessage ? (
@@ -480,6 +486,17 @@ function WatermarkRemover({ sharedImageUrl = null, sharedFileName = 'image.png' 
             Download cleaned image
           </Button>
         </div>
+
+        {!hasMask && activeUrl && !isRemoving ? (
+          <p className="text-sm text-amber-700">
+            Paint over the white &quot;Copyright&quot; / watermark text first. Buttons unlock after you paint.
+          </p>
+        ) : null}
+        {hasMask && !resultUrl && !isRemoving ? (
+          <p className="text-sm text-emerald-700">
+            Paint detected. Now click Remove watermark.
+          </p>
+        ) : null}
       </div>
     </section>
   )
