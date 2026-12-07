@@ -27,6 +27,10 @@ const FEATURES = [
     title: 'Background remover',
     text: 'Cut out subjects and download a transparent PNG — runs locally in your browser.',
   },
+  {
+    title: 'Image compressor',
+    text: 'Shrink JPG, PNG, or WebP file size with quality and max-width controls.',
+  },
 ]
 
 function Features() {

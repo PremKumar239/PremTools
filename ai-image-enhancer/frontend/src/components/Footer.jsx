@@ -36,6 +36,9 @@ function Footer() {
           <a href="#background-remover" className="hover:text-indigo-600">
             BG Remove
           </a>
+          <a href="#image-compressor" className="hover:text-indigo-600">
+            Compress
+          </a>
           <a href="#how-it-works" className="hover:text-indigo-600">
             How it works
           </a>

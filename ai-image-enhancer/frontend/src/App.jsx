@@ -10,6 +10,7 @@ import Features from './components/Features'
 import RatioEditor from './components/RatioEditor'
 import FormatConverter from './components/FormatConverter'
 import BackgroundRemover from './components/BackgroundRemover'
+import ImageCompressor from './components/ImageCompressor'
 import { checkHealth, enhanceImage } from './services/api'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png']
@@ -214,6 +215,9 @@ function App() {
             <a href="#background-remover">
               <Button variant="secondary">Remove background</Button>
             </a>
+            <a href="#image-compressor">
+              <Button variant="secondary">Compress image</Button>
+            </a>
           </div>
         </section>
 
@@ -395,6 +399,15 @@ function App() {
           />
 
           <BackgroundRemover
+            sharedImageUrl={enhancedUrl || previewUrl}
+            sharedFileName={
+              enhancedUrl
+                ? getEnhancedFilename(selectedFile?.name || 'image.png')
+                : selectedFile?.name || 'image.png'
+            }
+          />
+
+          <ImageCompressor
             sharedImageUrl={enhancedUrl || previewUrl}
             sharedFileName={
               enhancedUrl

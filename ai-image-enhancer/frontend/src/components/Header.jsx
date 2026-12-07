@@ -29,6 +29,9 @@ function Header() {
           <a href="#background-remover" className="hidden hover:text-indigo-600 md:inline">
             BG Remove
           </a>
+          <a href="#image-compressor" className="hidden hover:text-indigo-600 lg:inline">
+            Compress
+          </a>
           <a href="#how-it-works" className="hidden hover:text-indigo-600 xl:inline">
             How it works
           </a>
