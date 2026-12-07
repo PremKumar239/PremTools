@@ -23,7 +23,10 @@ function Header() {
           <a href="#ratio" className="hover:text-indigo-600">
             Ratio
           </a>
-          <a href="#how-it-works" className="hidden hover:text-indigo-600 md:inline">
+          <a href="#convert-format" className="hidden hover:text-indigo-600 sm:inline">
+            Convert
+          </a>
+          <a href="#how-it-works" className="hidden hover:text-indigo-600 lg:inline">
             How it works
           </a>
           <a href="#features" className="hidden hover:text-indigo-600 md:inline">

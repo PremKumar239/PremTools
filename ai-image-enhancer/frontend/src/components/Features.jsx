@@ -19,6 +19,10 @@ const FEATURES = [
     title: 'Aspect ratio crop',
     text: 'Crop to 1:1, 16:9, 9:16, and more for social posts, stories, or print — then download instantly.',
   },
+  {
+    title: 'Format conversion',
+    text: 'Convert between JPG, PNG, and WebP (and open SVG/BMP/GIF) with adjustable quality.',
+  },
 ]
 
 function Features() {

@@ -8,6 +8,7 @@ import LoadingState from './components/LoadingState'
 import HowItWorks from './components/HowItWorks'
 import Features from './components/Features'
 import RatioEditor from './components/RatioEditor'
+import FormatConverter from './components/FormatConverter'
 import { checkHealth, enhanceImage } from './services/api'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png']
@@ -206,6 +207,9 @@ function App() {
             <a href="#ratio">
               <Button variant="secondary">Edit image ratio</Button>
             </a>
+            <a href="#convert-format">
+              <Button variant="secondary">Convert format</Button>
+            </a>
           </div>
         </section>
 
@@ -369,6 +373,15 @@ function App() {
           </section>
 
           <RatioEditor
+            sharedImageUrl={enhancedUrl || previewUrl}
+            sharedFileName={
+              enhancedUrl
+                ? getEnhancedFilename(selectedFile?.name || 'image.png')
+                : selectedFile?.name || 'image.png'
+            }
+          />
+
+          <FormatConverter
             sharedImageUrl={enhancedUrl || previewUrl}
             sharedFileName={
               enhancedUrl

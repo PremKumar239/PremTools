@@ -30,6 +30,9 @@ function Footer() {
           <a href="#ratio" className="hover:text-indigo-600">
             Ratio
           </a>
+          <a href="#convert-format" className="hover:text-indigo-600">
+            Convert
+          </a>
           <a href="#how-it-works" className="hover:text-indigo-600">
             How it works
           </a>
