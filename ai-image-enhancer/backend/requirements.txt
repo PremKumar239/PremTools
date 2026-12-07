@@ -15,6 +15,9 @@ torchvision
 # PDF tools
 pypdf
 
+# Video tools
+imageio-ffmpeg
+
 # Testing
 pytest
 httpx

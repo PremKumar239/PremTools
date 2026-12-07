@@ -141,3 +141,55 @@ export async function unlockPdfFile(file, password) {
   }
   return response.blob()
 }
+
+export async function runVideoTool(tool, file, options = {}) {
+  if (!API_BASE_URL) {
+    throw new Error('VITE_API_BASE_URL is not configured')
+  }
+
+  const formData = new FormData()
+  formData.append('tool', tool)
+  formData.append('file', file)
+
+  if (options.file2) formData.append('file2', options.file2)
+  if (options.start != null) formData.append('start', String(options.start))
+  if (options.end != null) formData.append('end', String(options.end))
+  if (options.crf != null) formData.append('crf', String(options.crf))
+  if (options.speed != null) formData.append('speed', String(options.speed))
+  if (options.width != null) formData.append('width', String(options.width))
+  if (options.height != null) formData.append('height', String(options.height))
+  if (options.rotate != null) formData.append('rotate', String(options.rotate))
+  if (options.crop != null) formData.append('crop', String(options.crop))
+  if (options.format_name != null) {
+    formData.append('format_name', String(options.format_name))
+  }
+
+  let response
+  try {
+    response = await fetch(`${API_BASE_URL}/api/video/run`, {
+      method: 'POST',
+      body: formData,
+    })
+  } catch {
+    throw new Error(
+      'Unable to reach the backend. Start it on port 8001 for Video Tools.',
+    )
+  }
+
+  if (!response.ok) {
+    let detail = `Video tool failed with status ${response.status}`
+    try {
+      const body = await response.json()
+      if (body.detail) detail = body.detail
+    } catch {
+      // keep default
+    }
+    throw new Error(detail)
+  }
+
+  const blob = await response.blob()
+  const disposition = response.headers.get('Content-Disposition') || ''
+  const match = disposition.match(/filename="?([^"]+)"?/)
+  const filename = match?.[1] || 'output.bin'
+  return { blob, filename }
+}

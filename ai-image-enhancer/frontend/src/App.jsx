@@ -9,6 +9,7 @@ import HowItWorks from './components/HowItWorks'
 import Features from './components/Features'
 import ImageTools from './components/ImageTools'
 import PdfTools from './components/PdfTools'
+import VideoTools from './components/VideoTools'
 import { checkHealth, enhanceImage } from './services/api'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png']
@@ -358,10 +359,10 @@ function App() {
             PremTools suite
           </p>
           <h1 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            Image & PDF Tools
+            Image, PDF & Video Tools
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Enhance photos, edit ratios, convert formats, and run a full set of PDF utilities — all in one place.
+            Enhance photos, edit PDFs, and process videos — all in one local PremTools suite.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#image-tools">
@@ -369,6 +370,9 @@ function App() {
             </a>
             <a href="#pdf-tools">
               <Button variant="secondary">PDF Tools</Button>
+            </a>
+            <a href="#video-tools">
+              <Button variant="secondary">Video Tools</Button>
             </a>
           </div>
         </section>
@@ -381,6 +385,7 @@ function App() {
           />
 
           <PdfTools />
+          <VideoTools />
 
           <HowItWorks />
           <Features />

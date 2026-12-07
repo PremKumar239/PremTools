@@ -15,6 +15,7 @@ from app.ml_service import (
     remove_watermark_bytes,
 )
 from app.pdf_service import lock_pdf_bytes, unlock_pdf_bytes
+from app.video_service import VideoProcessingError, process_video
 
 
 @asynccontextmanager
@@ -173,4 +174,59 @@ async def pdf_unlock(
         content=unlocked,
         media_type="application/pdf",
         headers={"Content-Disposition": 'attachment; filename="unlocked.pdf"'},
+    )
+
+
+@app.post("/api/video/run")
+async def video_run(
+    tool: str = Form(...),
+    file: UploadFile = File(...),
+    file2: UploadFile | None = File(None),
+    start: str = Form("00:00:00"),
+    end: str = Form("00:00:10"),
+    crf: int = Form(28),
+    speed: float = Form(1.0),
+    width: int = Form(720),
+    height: int = Form(0),
+    rotate: str = Form("90"),
+    crop: str = Form("320:240:0:0"),
+    format_name: str = Form("mp4"),
+):
+    """Run a video tool with ffmpeg and return the processed file."""
+    input_bytes = await file.read()
+    if not input_bytes:
+        raise HTTPException(status_code=400, detail="Video file is required.")
+
+    second_bytes = None
+    second_name = "input2.mp4"
+    if file2 is not None:
+        second_bytes = await file2.read()
+        second_name = file2.filename or second_name
+
+    try:
+        result_bytes, media_type, download_name = process_video(
+            tool,
+            input_bytes,
+            filename=file.filename or "input.mp4",
+            second_bytes=second_bytes,
+            second_filename=second_name,
+            start=start,
+            end=end,
+            crf=crf,
+            speed=speed,
+            width=width,
+            height=height,
+            rotate=rotate,
+            crop=crop,
+            format_name=format_name,
+        )
+    except VideoProcessingError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    return Response(
+        content=result_bytes,
+        media_type=media_type,
+        headers={
+            "Content-Disposition": f'attachment; filename="{download_name}"',
+        },
     )

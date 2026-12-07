@@ -30,6 +30,9 @@ function Footer() {
           <a href="#pdf-tools" className="hover:text-indigo-600">
             PDF Tools
           </a>
+          <a href="#video-tools" className="hover:text-indigo-600">
+            Video Tools
+          </a>
           <a href="#how-it-works" className="hover:text-indigo-600">
             How it works
           </a>

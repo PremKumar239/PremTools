@@ -1,11 +1,11 @@
 const STEPS = [
   {
     title: 'Pick a section',
-    text: 'Use Image Tools for photos or PDF Tools for documents.',
+    text: 'Use Image Tools, PDF Tools, or Video Tools.',
   },
   {
     title: 'Choose a tool',
-    text: 'Select enhancer, converter, compressor, merger, splitter, and more.',
+    text: 'Select enhancer, converter, compressor, merger, trimmer, and more.',
   },
   {
     title: 'Upload & run',

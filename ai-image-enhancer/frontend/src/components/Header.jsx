@@ -11,7 +11,7 @@ function Header() {
               PremTools
             </span>
             <span className="hidden text-xs text-slate-500 sm:block">
-              Image & PDF utilities
+              Image, PDF & Video utilities
             </span>
           </span>
         </a>
@@ -22,6 +22,9 @@ function Header() {
           </a>
           <a href="#pdf-tools" className="hover:text-indigo-600">
             PDF Tools
+          </a>
+          <a href="#video-tools" className="hover:text-indigo-600">
+            Video Tools
           </a>
           <a href="#how-it-works" className="hidden hover:text-indigo-600 md:inline">
             How it works

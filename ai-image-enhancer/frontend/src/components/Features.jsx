@@ -8,8 +8,12 @@ const FEATURES = [
     text: 'PDF↔Word, compress, merge, split, PDF↔JPG, rotate, lock/unlock, and delete pages.',
   },
   {
+    title: 'Video Tools suite',
+    text: 'Compress, trim, merge, convert GIF/MP4, extract audio, rotate, resize, mute, and crop videos.',
+  },
+  {
     title: 'Local-first workflow',
-    text: 'Most tools run in your browser. AI enhance and PDF lock/unlock use your local backend.',
+    text: 'Image/PDF tools run locally. AI enhance, PDF lock, and video processing use your backend.',
   },
   {
     title: 'Download instantly',
