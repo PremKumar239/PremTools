@@ -33,6 +33,9 @@ function Footer() {
           <a href="#convert-format" className="hover:text-indigo-600">
             Convert
           </a>
+          <a href="#background-remover" className="hover:text-indigo-600">
+            BG Remove
+          </a>
           <a href="#how-it-works" className="hover:text-indigo-600">
             How it works
           </a>

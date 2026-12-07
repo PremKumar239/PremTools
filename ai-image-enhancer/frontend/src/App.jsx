@@ -9,6 +9,7 @@ import HowItWorks from './components/HowItWorks'
 import Features from './components/Features'
 import RatioEditor from './components/RatioEditor'
 import FormatConverter from './components/FormatConverter'
+import BackgroundRemover from './components/BackgroundRemover'
 import { checkHealth, enhanceImage } from './services/api'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png']
@@ -210,6 +211,9 @@ function App() {
             <a href="#convert-format">
               <Button variant="secondary">Convert format</Button>
             </a>
+            <a href="#background-remover">
+              <Button variant="secondary">Remove background</Button>
+            </a>
           </div>
         </section>
 
@@ -382,6 +386,15 @@ function App() {
           />
 
           <FormatConverter
+            sharedImageUrl={enhancedUrl || previewUrl}
+            sharedFileName={
+              enhancedUrl
+                ? getEnhancedFilename(selectedFile?.name || 'image.png')
+                : selectedFile?.name || 'image.png'
+            }
+          />
+
+          <BackgroundRemover
             sharedImageUrl={enhancedUrl || previewUrl}
             sharedFileName={
               enhancedUrl

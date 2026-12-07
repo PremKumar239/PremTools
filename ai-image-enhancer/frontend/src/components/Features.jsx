@@ -23,6 +23,10 @@ const FEATURES = [
     title: 'Format conversion',
     text: 'Convert between JPG, PNG, and WebP (and open SVG/BMP/GIF) with adjustable quality.',
   },
+  {
+    title: 'Background remover',
+    text: 'Cut out subjects and download a transparent PNG — runs locally in your browser.',
+  },
 ]
 
 function Features() {

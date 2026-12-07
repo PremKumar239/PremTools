@@ -26,7 +26,10 @@ function Header() {
           <a href="#convert-format" className="hidden hover:text-indigo-600 sm:inline">
             Convert
           </a>
-          <a href="#how-it-works" className="hidden hover:text-indigo-600 lg:inline">
+          <a href="#background-remover" className="hidden hover:text-indigo-600 md:inline">
+            BG Remove
+          </a>
+          <a href="#how-it-works" className="hidden hover:text-indigo-600 xl:inline">
             How it works
           </a>
           <a href="#features" className="hidden hover:text-indigo-600 md:inline">
