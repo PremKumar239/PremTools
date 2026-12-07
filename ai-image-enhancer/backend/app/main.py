@@ -12,6 +12,7 @@ from app.ml_service import (
     initialize_model,
     is_opencv_available,
     is_realesrgan_loaded,
+    remove_watermark_bytes,
 )
 
 
@@ -97,5 +98,40 @@ async def enhance(
             "X-Original-Size": f"{original_size[0]}x{original_size[1]}",
             "X-Output-Size": f"{output_size[0]}x{output_size[1]}",
             "Access-Control-Expose-Headers": "X-Original-Size, X-Output-Size",
+        },
+    )
+
+
+@app.post("/api/remove-watermark")
+async def remove_watermark(
+    file: UploadFile = File(...),
+    mask: UploadFile = File(...),
+    radius: int = Form(5),
+):
+    """Remove watermark areas marked in the mask using OpenCV inpainting."""
+    if radius < 1 or radius > 20:
+        raise HTTPException(status_code=400, detail="radius must be between 1 and 20.")
+
+    image_bytes = await file.read()
+    mask_bytes = await mask.read()
+    if not image_bytes or not mask_bytes:
+        raise HTTPException(status_code=400, detail="Image and mask files are required.")
+
+    try:
+        result_bytes, media_type, output_size = remove_watermark_bytes(
+            image_bytes,
+            mask_bytes,
+            radius=radius,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    return Response(
+        content=result_bytes,
+        media_type=media_type,
+        headers={
+            "Content-Disposition": 'attachment; filename="no_watermark.png"',
+            "X-Output-Size": f"{output_size[0]}x{output_size[1]}",
+            "Access-Control-Expose-Headers": "X-Output-Size",
         },
     )

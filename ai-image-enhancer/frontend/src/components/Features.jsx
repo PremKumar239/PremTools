@@ -31,6 +31,10 @@ const FEATURES = [
     title: 'Image compressor',
     text: 'Shrink JPG, PNG, or WebP file size with quality and max-width controls.',
   },
+  {
+    title: 'Watermark remover',
+    text: 'Paint over logos or text watermarks and restore the area with smart fill.',
+  },
 ]
 
 function Features() {

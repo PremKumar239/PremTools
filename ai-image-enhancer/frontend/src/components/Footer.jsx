@@ -39,6 +39,9 @@ function Footer() {
           <a href="#image-compressor" className="hover:text-indigo-600">
             Compress
           </a>
+          <a href="#watermark-remover" className="hover:text-indigo-600">
+            Watermark
+          </a>
           <a href="#how-it-works" className="hover:text-indigo-600">
             How it works
           </a>

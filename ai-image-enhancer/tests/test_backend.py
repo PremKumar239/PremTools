@@ -71,3 +71,28 @@ def test_enhance_endpoint_rejects_invalid_scale_factor():
     )
 
     assert response.status_code == 400
+
+
+def test_remove_watermark_endpoint_inpaints_mask():
+    image_bytes = _create_image_bytes(size=(64, 64))
+    mask = Image.new("L", (64, 64), color=0)
+    for x in range(20, 44):
+        for y in range(20, 44):
+            mask.putpixel((x, y), 255)
+    mask_buffer = io.BytesIO()
+    mask.save(mask_buffer, format="PNG")
+    mask_bytes = mask_buffer.getvalue()
+
+    response = client.post(
+        "/api/remove-watermark",
+        files={
+            "file": ("test.png", image_bytes, "image/png"),
+            "mask": ("mask.png", mask_bytes, "image/png"),
+        },
+        data={"radius": "4"},
+    )
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("image/")
+    output = Image.open(io.BytesIO(response.content))
+    assert output.size == (64, 64)

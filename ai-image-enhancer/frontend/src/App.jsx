@@ -11,6 +11,7 @@ import RatioEditor from './components/RatioEditor'
 import FormatConverter from './components/FormatConverter'
 import BackgroundRemover from './components/BackgroundRemover'
 import ImageCompressor from './components/ImageCompressor'
+import WatermarkRemover from './components/WatermarkRemover'
 import { checkHealth, enhanceImage } from './services/api'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png']
@@ -218,6 +219,9 @@ function App() {
             <a href="#image-compressor">
               <Button variant="secondary">Compress image</Button>
             </a>
+            <a href="#watermark-remover">
+              <Button variant="secondary">Remove watermark</Button>
+            </a>
           </div>
         </section>
 
@@ -408,6 +412,15 @@ function App() {
           />
 
           <ImageCompressor
+            sharedImageUrl={enhancedUrl || previewUrl}
+            sharedFileName={
+              enhancedUrl
+                ? getEnhancedFilename(selectedFile?.name || 'image.png')
+                : selectedFile?.name || 'image.png'
+            }
+          />
+
+          <WatermarkRemover
             sharedImageUrl={enhancedUrl || previewUrl}
             sharedFileName={
               enhancedUrl

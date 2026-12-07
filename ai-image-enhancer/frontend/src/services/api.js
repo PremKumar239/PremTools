@@ -55,3 +55,41 @@ export async function enhanceImage(file, scaleFactor = 4) {
   const blob = await response.blob()
   return blob
 }
+
+export async function removeWatermark(imageBlob, maskBlob, radius = 5) {
+  if (!API_BASE_URL) {
+    throw new Error('VITE_API_BASE_URL is not configured')
+  }
+
+  const formData = new FormData()
+  formData.append('file', imageBlob, 'image.png')
+  formData.append('mask', maskBlob, 'mask.png')
+  formData.append('radius', String(radius))
+
+  let response
+  try {
+    response = await fetch(`${API_BASE_URL}/api/remove-watermark`, {
+      method: 'POST',
+      body: formData,
+    })
+  } catch {
+    throw new Error(
+      'Unable to reach the backend. Start it with: python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload (from the backend folder).',
+    )
+  }
+
+  if (!response.ok) {
+    let detail = `Watermark removal failed with status ${response.status}`
+    try {
+      const errorBody = await response.json()
+      if (errorBody.detail) {
+        detail = errorBody.detail
+      }
+    } catch {
+      // Keep the default error message when the body is not JSON.
+    }
+    throw new Error(detail)
+  }
+
+  return response.blob()
+}

@@ -32,7 +32,10 @@ function Header() {
           <a href="#image-compressor" className="hidden hover:text-indigo-600 lg:inline">
             Compress
           </a>
-          <a href="#how-it-works" className="hidden hover:text-indigo-600 xl:inline">
+          <a href="#watermark-remover" className="hidden hover:text-indigo-600 xl:inline">
+            Watermark
+          </a>
+          <a href="#how-it-works" className="hidden hover:text-indigo-600 2xl:inline">
             How it works
           </a>
           <a href="#features" className="hidden hover:text-indigo-600 md:inline">
