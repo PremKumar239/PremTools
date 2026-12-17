@@ -231,7 +231,7 @@ function FormatConverter({ sharedImageUrl = null, sharedFileName = 'image.png' }
               <p className="text-[9px] font-semibold leading-tight text-slate-700">
                 JPG PNG
               </p>
-              <p className="text-[8px] text-slate-500">WebP SVG</p>
+              <p className="text-[8px] text-zinc-400">WebP SVG</p>
             </div>
           </div>
           <div>
@@ -243,7 +243,7 @@ function FormatConverter({ sharedImageUrl = null, sharedFileName = 'image.png' }
         </div>
       </div>
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="rounded-3xl border border-white/10 bg-[#111] p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap gap-3">
           <Button
             variant={useShared && sharedImageUrl ? 'primary' : 'secondary'}
@@ -283,13 +283,13 @@ function FormatConverter({ sharedImageUrl = null, sharedFileName = 'image.png' }
           </div>
         )}
 
-        <p className="mt-3 text-sm text-slate-500">
+        <p className="mt-3 text-sm text-zinc-400">
           Supported input: JPG, PNG, WebP, SVG, BMP, GIF
         </p>
 
         {errorMessage ? (
           <p
-            className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+            className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
             role="alert"
           >
             {errorMessage}
@@ -299,16 +299,16 @@ function FormatConverter({ sharedImageUrl = null, sharedFileName = 'image.png' }
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-slate-700">
+          <p className="text-sm font-semibold text-zinc-200">
             Source preview
             {naturalSize ? (
-              <span className="ml-2 font-normal text-slate-500">
+              <span className="ml-2 font-normal text-zinc-400">
                 {naturalSize.width} × {naturalSize.height}
               </span>
             ) : null}
           </p>
           {activeUrl ? (
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-black">
               <img
                 src={activeUrl}
                 alt="Format converter source"
@@ -316,8 +316,8 @@ function FormatConverter({ sharedImageUrl = null, sharedFileName = 'image.png' }
               />
             </div>
           ) : (
-            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 sm:h-80">
-              <p className="px-4 text-center text-sm text-slate-500">
+            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-black sm:h-80">
+              <p className="px-4 text-center text-sm text-zinc-400">
                 Upload an image to convert its format
               </p>
             </div>
@@ -325,10 +325,10 @@ function FormatConverter({ sharedImageUrl = null, sharedFileName = 'image.png' }
         </div>
 
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-slate-700">
+          <p className="text-sm font-semibold text-zinc-200">
             Converted result
             {convertedSize ? (
-              <span className="ml-2 font-normal text-slate-500">
+              <span className="ml-2 font-normal text-zinc-400">
                 {convertedSize.width} × {convertedSize.height}
                 {convertedSize.bytes
                   ? ` · ${(convertedSize.bytes / 1024).toFixed(1)} KB`
@@ -337,7 +337,7 @@ function FormatConverter({ sharedImageUrl = null, sharedFileName = 'image.png' }
             ) : null}
           </p>
           {convertedUrl ? (
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-black">
               <img
                 src={convertedUrl}
                 alt="Converted image"
@@ -345,8 +345,8 @@ function FormatConverter({ sharedImageUrl = null, sharedFileName = 'image.png' }
               />
             </div>
           ) : (
-            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 sm:h-80">
-              <p className="px-4 text-center text-sm text-slate-500">
+            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-black sm:h-80">
+              <p className="px-4 text-center text-sm text-zinc-400">
                 Choose an output format and click Convert
               </p>
             </div>
@@ -354,9 +354,9 @@ function FormatConverter({ sharedImageUrl = null, sharedFileName = 'image.png' }
         </div>
       </div>
 
-      <div className="space-y-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="space-y-5 rounded-3xl border border-white/10 bg-[#111] p-5 sm:p-6">
         <div>
-          <p className="mb-3 text-sm font-semibold text-slate-700">Output format</p>
+          <p className="mb-3 text-sm font-semibold text-zinc-200">Output format</p>
           <div className="flex flex-wrap gap-2">
             {OUTPUT_FORMATS.map((format) => (
               <button
@@ -369,7 +369,7 @@ function FormatConverter({ sharedImageUrl = null, sharedFileName = 'image.png' }
                 className={`rounded-xl px-3 py-2 text-sm font-medium transition ${
                   outputFormat === format.id
                     ? 'bg-indigo-600 text-white'
-                    : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                    : 'border border-white/10 bg-black text-zinc-300 hover:bg-white/5'
                 }`}
               >
                 {format.label}
@@ -379,7 +379,7 @@ function FormatConverter({ sharedImageUrl = null, sharedFileName = 'image.png' }
         </div>
 
         {needsQuality ? (
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-zinc-200">
             Quality: {quality}%
             <input
               type="range"
@@ -391,7 +391,7 @@ function FormatConverter({ sharedImageUrl = null, sharedFileName = 'image.png' }
             />
           </label>
         ) : (
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-zinc-400">
             PNG keeps transparency and uses lossless quality.
           </p>
         )}

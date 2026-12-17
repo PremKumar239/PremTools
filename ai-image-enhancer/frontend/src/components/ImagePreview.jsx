@@ -9,16 +9,16 @@ function ImagePreview({
   return (
     <div className="space-y-2">
       {label ? (
-        <p className="text-sm font-semibold text-slate-700">
+        <p className="text-sm font-semibold text-zinc-200">
           {label}
           {sizeLabel ? (
-            <span className="ml-2 font-normal text-slate-500">{sizeLabel}</span>
+            <span className="ml-2 font-normal text-zinc-400">{sizeLabel}</span>
           ) : null}
         </p>
       ) : null}
 
       {src ? (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-white/10 bg-black">
           <img
             src={src}
             alt={alt}
@@ -32,8 +32,8 @@ function ImagePreview({
           />
         </div>
       ) : (
-        <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 sm:h-80">
-          <p className="px-4 text-center text-sm text-slate-500">{emptyText}</p>
+        <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-black sm:h-80">
+          <p className="px-4 text-center text-sm text-zinc-400">{emptyText}</p>
         </div>
       )}
     </div>

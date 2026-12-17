@@ -1,7 +1,7 @@
 function Footer() {
   return (
     <footer id="contact" className="scroll-mt-24 border-t border-white/10 bg-[#0a0a0a]">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-10 text-center sm:px-6 lg:px-8">
+      <div className="flex flex-col items-center gap-6 px-5 py-10 text-center sm:px-8 lg:px-12 xl:px-16">
         <div>
           <p className="text-sm text-zinc-500">Powered by</p>
           <p className="mt-1 text-base font-semibold text-white">Prem Kumar</p>

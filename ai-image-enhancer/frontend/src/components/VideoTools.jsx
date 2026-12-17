@@ -22,7 +22,7 @@ const VIDEO_TOOLS = [
 
 function FilePicker({ accept, onFile, label = 'Choose file' }) {
   return (
-    <label className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50">
+    <label className="inline-flex cursor-pointer items-center justify-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition hover:bg-zinc-200">
       {label}
       <input
         type="file"
@@ -143,11 +143,11 @@ function VideoTools() {
         ))}
       </div>
 
-      <div className="space-y-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="space-y-5 rounded-3xl border border-white/10 bg-[#111] p-5 sm:p-6">
         <div>
-          <h3 className="text-lg font-semibold text-slate-900">{activeMeta?.title}</h3>
-          <p className="mt-1 text-sm text-slate-500">{activeMeta?.function}</p>
-          <p className="mt-2 text-xs text-slate-500">
+          <h3 className="text-lg font-semibold text-white">{activeMeta?.title}</h3>
+          <p className="mt-1 text-sm text-zinc-400">{activeMeta?.function}</p>
+          <p className="mt-2 text-xs text-zinc-400">
             Requires backend on port 8001 (uses local ffmpeg). Large videos may take time.
           </p>
         </div>
@@ -165,7 +165,7 @@ function VideoTools() {
               resetMessages()
             }}
           />
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-zinc-400">
             {file ? file.name : 'No file selected'}
           </p>
         </div>
@@ -180,7 +180,7 @@ function VideoTools() {
                 resetMessages()
               }}
             />
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-zinc-400">
               {file2 ? file2.name : 'No second file selected'}
             </p>
           </div>
@@ -188,23 +188,23 @@ function VideoTools() {
 
         {activeTool === 'video-trimmer' || activeTool === 'video-thumbnail' ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-zinc-200">
               Start (HH:MM:SS)
               <input
                 type="text"
                 value={start}
                 onChange={(event) => setStart(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
               />
             </label>
             {activeTool === 'video-trimmer' ? (
-              <label className="text-sm font-medium text-slate-700">
+              <label className="text-sm font-medium text-zinc-200">
                 End (HH:MM:SS)
                 <input
                   type="text"
                   value={end}
                   onChange={(event) => setEnd(event.target.value)}
-                  className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
                 />
               </label>
             ) : null}
@@ -212,7 +212,7 @@ function VideoTools() {
         ) : null}
 
         {activeTool === 'video-compressor' ? (
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-zinc-200">
             Compression strength (CRF): {crf}
             <input
               type="range"
@@ -222,14 +222,14 @@ function VideoTools() {
               onChange={(event) => setCrf(Number(event.target.value))}
               className="mt-2 w-full accent-indigo-600"
             />
-            <span className="mt-1 block text-xs font-normal text-slate-500">
+            <span className="mt-1 block text-xs font-normal text-zinc-400">
               Higher = smaller file, lower quality
             </span>
           </label>
         ) : null}
 
         {activeTool === 'video-speed' ? (
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-zinc-200">
             Speed: {speed}x
             <input
               type="range"
@@ -245,36 +245,36 @@ function VideoTools() {
 
         {activeTool === 'video-resizer' ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-zinc-200">
               Width (px)
               <input
                 type="number"
                 min="16"
                 value={width}
                 onChange={(event) => setWidth(Number(event.target.value))}
-                className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
               />
             </label>
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-zinc-200">
               Height (0 = auto)
               <input
                 type="number"
                 min="0"
                 value={height}
                 onChange={(event) => setHeight(Number(event.target.value))}
-                className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
               />
             </label>
           </div>
         ) : null}
 
         {activeTool === 'video-rotator' ? (
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-zinc-200">
             Rotation
             <select
               value={rotate}
               onChange={(event) => setRotate(event.target.value)}
-              className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
             >
               <option value="90">90°</option>
               <option value="180">180°</option>
@@ -284,25 +284,25 @@ function VideoTools() {
         ) : null}
 
         {activeTool === 'video-cropper' ? (
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-zinc-200">
             Crop (width:height:x:y)
             <input
               type="text"
               value={crop}
               onChange={(event) => setCrop(event.target.value)}
-              className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
               placeholder="320:240:0:0"
             />
           </label>
         ) : null}
 
         {activeTool === 'video-format' ? (
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-zinc-200">
             Output format
             <select
               value={formatName}
               onChange={(event) => setFormatName(event.target.value)}
-              className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
             >
               <option value="mp4">MP4</option>
               <option value="webm">WebM</option>
@@ -312,18 +312,18 @@ function VideoTools() {
         ) : null}
 
         {activeTool === 'video-subtitles' ? (
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-zinc-400">
             Creates a timed SRT template from the video duration. Edit the text in any subtitle editor.
           </p>
         ) : null}
 
         {errorMessage ? (
-          <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700" role="alert">
+          <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300" role="alert">
             {errorMessage}
           </p>
         ) : null}
         {status ? (
-          <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          <p className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
             {status}
           </p>
         ) : null}

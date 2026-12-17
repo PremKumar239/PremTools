@@ -43,7 +43,7 @@ function UploadArea({ onImageSelect, accept = 'image/*', disabled = false }) {
       } ${
         isDragging
           ? 'border-indigo-500 bg-indigo-50'
-          : 'border-slate-300 bg-slate-50 hover:border-indigo-400 hover:bg-indigo-50/60'
+          : 'border-white/15 bg-[#161616] hover:border-white/30 hover:bg-[#1c1c1c]'
       }`}
     >
       <input
@@ -71,10 +71,10 @@ function UploadArea({ onImageSelect, accept = 'image/*', disabled = false }) {
           />
         </svg>
       </div>
-      <p className="text-base font-semibold text-slate-800">
+      <p className="text-base font-semibold text-white">
         Drag and drop an image here
       </p>
-      <p className="mt-1 text-sm text-slate-500">or click to browse JPG / PNG files</p>
+      <p className="mt-1 text-sm text-zinc-400">or click to browse JPG / PNG files</p>
     </label>
   )
 }

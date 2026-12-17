@@ -10,9 +10,9 @@ function Button({
     primary:
       'bg-indigo-600 text-white hover:bg-indigo-700 disabled:bg-indigo-400',
     secondary:
-      'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 disabled:text-slate-400',
+      'border border-white/15 bg-[#161616] text-white hover:bg-[#222] disabled:text-zinc-500',
     ghost:
-      'bg-transparent text-slate-600 hover:bg-slate-100 disabled:text-slate-400',
+      'bg-transparent text-zinc-400 hover:bg-white/5 hover:text-white disabled:text-zinc-600',
   }
 
   return (

@@ -335,7 +335,7 @@ function WatermarkRemover({ sharedImageUrl = null, sharedFileName = 'image.png' 
         </div>
       </div>
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="rounded-3xl border border-white/10 bg-[#111] p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap gap-3">
           <Button
             variant={useShared && sharedImageUrl ? 'primary' : 'secondary'}
@@ -376,14 +376,14 @@ function WatermarkRemover({ sharedImageUrl = null, sharedFileName = 'image.png' 
           </div>
         )}
 
-        <p className="mt-3 text-sm text-slate-500">
+        <p className="mt-3 text-sm text-zinc-400">
           Step 1: click and drag on the image to paint the watermark in red.
           Step 2: click Remove watermark. Backend must be running on port 8001.
         </p>
 
         {errorMessage ? (
           <p
-            className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+            className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
             role="alert"
           >
             {errorMessage}
@@ -393,12 +393,12 @@ function WatermarkRemover({ sharedImageUrl = null, sharedFileName = 'image.png' 
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-slate-700">
+          <p className="text-sm font-semibold text-zinc-200">
             Paint watermark area
           </p>
           <div
             ref={containerRef}
-            className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm"
+            className="overflow-hidden rounded-2xl border border-white/10 bg-black"
           >
             {activeUrl ? (
               <canvas
@@ -411,7 +411,7 @@ function WatermarkRemover({ sharedImageUrl = null, sharedFileName = 'image.png' 
               />
             ) : (
               <div className="flex h-64 items-center justify-center sm:h-80">
-                <p className="px-4 text-center text-sm text-slate-500">
+                <p className="px-4 text-center text-sm text-zinc-400">
                   Upload an image, then paint over the watermark
                 </p>
               </div>
@@ -421,13 +421,13 @@ function WatermarkRemover({ sharedImageUrl = null, sharedFileName = 'image.png' 
         </div>
 
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-slate-700">Result</p>
+          <p className="text-sm font-semibold text-zinc-200">Result</p>
           {isRemoving ? (
-            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-indigo-300 bg-indigo-50 sm:h-80">
+            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-black sm:h-80">
               <LoadingState message="Removing watermark..." detail="Filling painted areas" />
             </div>
           ) : resultUrl ? (
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-black">
               <img
                 src={resultUrl}
                 alt="Watermark removed result"
@@ -435,8 +435,8 @@ function WatermarkRemover({ sharedImageUrl = null, sharedFileName = 'image.png' 
               />
             </div>
           ) : (
-            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 sm:h-80">
-              <p className="px-4 text-center text-sm text-slate-500">
+            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-black sm:h-80">
+              <p className="px-4 text-center text-sm text-zinc-400">
                 Your cleaned image will appear here
               </p>
             </div>
@@ -444,9 +444,9 @@ function WatermarkRemover({ sharedImageUrl = null, sharedFileName = 'image.png' 
         </div>
       </div>
 
-      <div className="space-y-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="space-y-5 rounded-3xl border border-white/10 bg-[#111] p-5 sm:p-6">
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="text-sm font-medium text-slate-700">
+          <label className="text-sm font-medium text-zinc-200">
             Brush size: {brushSize}px
             <input
               type="range"
@@ -458,7 +458,7 @@ function WatermarkRemover({ sharedImageUrl = null, sharedFileName = 'image.png' 
               disabled={isRemoving}
             />
           </label>
-          <label className="text-sm font-medium text-slate-700">
+          <label className="text-sm font-medium text-zinc-200">
             Fill strength: {inpaintRadius}
             <input
               type="range"

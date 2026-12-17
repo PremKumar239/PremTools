@@ -172,7 +172,7 @@ function BackgroundRemover({ sharedImageUrl = null, sharedFileName = 'image.png'
         </div>
       </div>
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="rounded-3xl border border-white/10 bg-[#111] p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap gap-3">
           <Button
             variant={useShared && sharedImageUrl ? 'primary' : 'secondary'}
@@ -213,13 +213,13 @@ function BackgroundRemover({ sharedImageUrl = null, sharedFileName = 'image.png'
           </div>
         )}
 
-        <p className="mt-3 text-sm text-slate-500">
+        <p className="mt-3 text-sm text-zinc-400">
           Runs in your browser. The first run downloads an AI model, so it may take longer.
         </p>
 
         {errorMessage ? (
           <p
-            className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+            className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
             role="alert"
           >
             {errorMessage}
@@ -229,9 +229,9 @@ function BackgroundRemover({ sharedImageUrl = null, sharedFileName = 'image.png'
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-slate-700">Original</p>
+          <p className="text-sm font-semibold text-zinc-200">Original</p>
           {activeUrl ? (
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-black">
               <img
                 src={activeUrl}
                 alt="Background remover source"
@@ -239,8 +239,8 @@ function BackgroundRemover({ sharedImageUrl = null, sharedFileName = 'image.png'
               />
             </div>
           ) : (
-            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 sm:h-80">
-              <p className="px-4 text-center text-sm text-slate-500">
+            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-black sm:h-80">
+              <p className="px-4 text-center text-sm text-zinc-400">
                 Upload a photo to remove its background
               </p>
             </div>
@@ -248,16 +248,16 @@ function BackgroundRemover({ sharedImageUrl = null, sharedFileName = 'image.png'
         </div>
 
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-slate-700">
+          <p className="text-sm font-semibold text-zinc-200">
             Transparent result
             {resultSize?.bytes ? (
-              <span className="ml-2 font-normal text-slate-500">
+              <span className="ml-2 font-normal text-zinc-400">
                 {formatBytes(resultSize.bytes)}
               </span>
             ) : null}
           </p>
           {isRemoving ? (
-            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-indigo-300 bg-indigo-50 sm:h-80">
+            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-black sm:h-80">
               <LoadingState
                 message="Removing background..."
                 detail={progressLabel || 'Please wait'}
@@ -265,11 +265,11 @@ function BackgroundRemover({ sharedImageUrl = null, sharedFileName = 'image.png'
             </div>
           ) : resultUrl ? (
             <div
-              className="overflow-hidden rounded-2xl border border-slate-200 shadow-sm"
+              className="overflow-hidden rounded-2xl border border-white/10"
               style={{
-                backgroundColor: '#f8fafc',
+                backgroundColor: '#111',
                 backgroundImage:
-                  'linear-gradient(45deg,#e2e8f0 25%,transparent 25%),linear-gradient(-45deg,#e2e8f0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e2e8f0 75%),linear-gradient(-45deg,transparent 75%,#e2e8f0 75%)',
+                  'linear-gradient(45deg,#1c1c1c 25%,transparent 25%),linear-gradient(-45deg,#1c1c1c 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1c1c1c 75%),linear-gradient(-45deg,transparent 75%,#1c1c1c 75%)',
                 backgroundSize: '20px 20px',
                 backgroundPosition: '0 0,0 10px,10px -10px,-10px 0',
               }}
@@ -281,8 +281,8 @@ function BackgroundRemover({ sharedImageUrl = null, sharedFileName = 'image.png'
               />
             </div>
           ) : (
-            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 sm:h-80">
-              <p className="px-4 text-center text-sm text-slate-500">
+            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-black sm:h-80">
+              <p className="px-4 text-center text-sm text-zinc-400">
                 Click Remove background to create a transparent PNG
               </p>
             </div>
@@ -290,7 +290,7 @@ function BackgroundRemover({ sharedImageUrl = null, sharedFileName = 'image.png'
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="flex flex-wrap gap-3 rounded-3xl border border-white/10 bg-[#111] p-5 sm:p-6">
         <Button variant="ghost" onClick={clearLocal} disabled={(!localFile && !resultUrl) || isRemoving}>
           Clear
         </Button>

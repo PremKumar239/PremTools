@@ -1,7 +1,7 @@
 function Header() {
   return (
     <header className="sticky top-0 z-40 bg-[#0a0a0a]/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-12 xl:px-16">
         <a href="#top" className="flex items-center gap-2.5 no-underline">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[11px] font-bold text-black">
             P

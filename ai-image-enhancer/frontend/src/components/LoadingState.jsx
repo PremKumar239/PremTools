@@ -6,8 +6,8 @@ function LoadingState({ message = 'Processing your image...', detail }) {
         role="status"
         aria-label="Loading"
       />
-      <p className="text-sm font-medium text-slate-700">{message}</p>
-      {detail ? <p className="max-w-xs text-xs text-slate-500">{detail}</p> : null}
+      <p className="text-sm font-medium text-zinc-200">{message}</p>
+      {detail ? <p className="max-w-xs text-xs text-zinc-400">{detail}</p> : null}
     </div>
   )
 }

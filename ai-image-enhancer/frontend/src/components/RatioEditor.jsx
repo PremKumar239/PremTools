@@ -287,15 +287,15 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
   return (
     <section id="ratio" className="scroll-mt-24 space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+        <h2 className="text-2xl font-bold text-white sm:text-3xl">
           Edit image ratio
         </h2>
-        <p className="mt-2 text-slate-600">
+        <p className="mt-2 text-zinc-400">
           Crop to a social or custom aspect ratio. Use your enhanced result, or upload another photo.
         </p>
       </div>
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="rounded-3xl border border-white/10 bg-[#111] p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap gap-3">
           <Button
             variant={useShared && sharedImageUrl ? 'primary' : 'secondary'}
@@ -337,7 +337,7 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
 
         {errorMessage ? (
           <p
-            className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+            className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
             role="alert"
           >
             {errorMessage}
@@ -347,17 +347,17 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-slate-700">
+          <p className="text-sm font-semibold text-zinc-200">
             Source preview
             {naturalSize ? (
-              <span className="ml-2 font-normal text-slate-500">
+              <span className="ml-2 font-normal text-zinc-400">
                 {naturalSize.width} × {naturalSize.height}
               </span>
             ) : null}
           </p>
           {activeUrl ? (
             <div
-              className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm"
+              className="relative overflow-hidden rounded-2xl border border-white/10 bg-black"
               style={{ minHeight: '16rem' }}
             >
               <img
@@ -385,8 +385,8 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
               ) : null}
             </div>
           ) : (
-            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 sm:h-80">
-              <p className="px-4 text-center text-sm text-slate-500">
+            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-black sm:h-80">
+              <p className="px-4 text-center text-sm text-zinc-400">
                 Upload or enhance an image to start editing the ratio
               </p>
             </div>
@@ -394,16 +394,16 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
         </div>
 
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-slate-700">
+          <p className="text-sm font-semibold text-zinc-200">
             Cropped result
             {croppedSize ? (
-              <span className="ml-2 font-normal text-slate-500">
+              <span className="ml-2 font-normal text-zinc-400">
                 {croppedSize.width} × {croppedSize.height}
               </span>
             ) : null}
           </p>
           {croppedUrl ? (
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-black">
               <img
                 src={croppedUrl}
                 alt="Cropped ratio result"
@@ -411,8 +411,8 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
               />
             </div>
           ) : (
-            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 sm:h-80">
-              <p className="px-4 text-center text-sm text-slate-500">
+            <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-black sm:h-80">
+              <p className="px-4 text-center text-sm text-zinc-400">
                 Choose a ratio and click Apply crop
               </p>
             </div>
@@ -420,9 +420,9 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
         </div>
       </div>
 
-      <div className="space-y-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="space-y-5 rounded-3xl border border-white/10 bg-[#111] p-5 sm:p-6">
         <div>
-          <p className="mb-3 text-sm font-semibold text-slate-700">Aspect ratio</p>
+          <p className="mb-3 text-sm font-semibold text-zinc-200">Aspect ratio</p>
           <div className="flex flex-wrap gap-2">
             {RATIO_OPTIONS.map((option) => (
               <button
@@ -435,7 +435,7 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
                 className={`rounded-xl px-3 py-2 text-sm font-medium transition ${
                   ratioId === option.id
                     ? 'bg-indigo-600 text-white'
-                    : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                    : 'border border-white/10 bg-black text-zinc-300 hover:bg-white/5'
                 }`}
               >
                 {option.label}
@@ -446,7 +446,7 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
 
         {ratioId === 'custom' ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-zinc-200">
               Horizontal ratio
               <input
                 type="number"
@@ -454,11 +454,11 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
                 step="0.1"
                 value={customHorizontal}
                 onChange={(event) => setCustomHorizontal(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
                 placeholder="e.g. 5"
               />
             </label>
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-zinc-200">
               Vertical ratio
               <input
                 type="number"
@@ -466,11 +466,11 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
                 step="0.1"
                 value={customVertical}
                 onChange={(event) => setCustomVertical(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
                 placeholder="e.g. 4"
               />
             </label>
-            <p className="sm:col-span-2 text-sm text-slate-500">
+            <p className="sm:col-span-2 text-sm text-zinc-400">
               Example: horizontal 5 and vertical 4 creates a 5:4 crop.
             </p>
           </div>
@@ -479,7 +479,7 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
         {activeRatio || ratioId === 'original' ? (
           activeRatio ? (
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="text-sm font-medium text-slate-700">
+              <label className="text-sm font-medium text-zinc-200">
                 Horizontal position
                 <input
                   type="range"
@@ -490,7 +490,7 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
                   className="mt-2 w-full accent-indigo-600"
                 />
               </label>
-              <label className="text-sm font-medium text-slate-700">
+              <label className="text-sm font-medium text-zinc-200">
                 Vertical position
                 <input
                   type="range"
@@ -503,7 +503,7 @@ function RatioEditor({ sharedImageUrl = null, sharedFileName = 'image.png' }) {
               </label>
             </div>
           ) : (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-zinc-400">
               Original keeps the full image without cropping.
             </p>
           )

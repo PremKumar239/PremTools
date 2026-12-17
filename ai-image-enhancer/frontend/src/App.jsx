@@ -194,7 +194,7 @@ function App() {
         <span className="text-zinc-300">Enhance</span>
       </p>
 
-      <div className="mt-8 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:gap-16">
         <div>
           <h1 className="max-w-xl text-4xl font-semibold tracking-tight text-white sm:text-6xl sm:leading-[1.05]">
             Free AI Image Enhancer, Photo Enhancer & Upscaler
@@ -354,7 +354,7 @@ function App() {
     <div id="top" className="flex min-h-screen flex-col bg-[#0a0a0a] text-white">
       <Header />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="w-full flex-1 px-5 py-8 sm:px-8 lg:px-12 xl:px-16">
         {enhancePanel}
 
         <div className="mt-20 space-y-16">

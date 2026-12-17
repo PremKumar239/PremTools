@@ -30,7 +30,7 @@ const PDF_TOOLS = [
 
 function FilePicker({ accept, multiple = false, onFiles, label = 'Choose file' }) {
   return (
-    <label className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50">
+    <label className="inline-flex cursor-pointer items-center justify-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black transition hover:bg-zinc-200">
       {label}
       <input
         type="file"
@@ -193,10 +193,10 @@ function PdfTools() {
         ))}
       </div>
 
-      <div className="space-y-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="space-y-5 rounded-3xl border border-white/10 bg-[#111] p-5 sm:p-6">
         <div>
-          <h3 className="text-lg font-semibold text-slate-900">{activeMeta?.title}</h3>
-          <p className="mt-1 text-sm text-slate-500">{activeMeta?.function}</p>
+          <h3 className="text-lg font-semibold text-white">{activeMeta?.title}</h3>
+          <p className="mt-1 text-sm text-zinc-400">{activeMeta?.function}</p>
         </div>
 
         {['pdf-merger', 'jpg-to-pdf'].includes(activeTool) ? (
@@ -218,7 +218,7 @@ function PdfTools() {
                 resetMessages()
               }}
             />
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-zinc-400">
               {multiFiles.length
                 ? `${multiFiles.length} file(s) selected`
                 : 'No files selected'}
@@ -240,7 +240,7 @@ function PdfTools() {
                 resetMessages()
               }}
             />
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-zinc-400">
               {singleFile ? singleFile.name : 'No file selected'}
             </p>
           </div>
@@ -248,31 +248,31 @@ function PdfTools() {
 
         {activeTool === 'pdf-splitter' ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-zinc-200">
               Start page
               <input
                 type="number"
                 min="1"
                 value={startPage}
                 onChange={(event) => setStartPage(Number(event.target.value))}
-                className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
               />
             </label>
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-zinc-200">
               End page
               <input
                 type="number"
                 min="1"
                 value={endPage}
                 onChange={(event) => setEndPage(Number(event.target.value))}
-                className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
               />
             </label>
           </div>
         ) : null}
 
         {activeTool === 'pdf-compressor' ? (
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-zinc-200">
             Quality: {compressQuality}%
             <input
               type="range"
@@ -287,25 +287,25 @@ function PdfTools() {
 
         {activeTool === 'pdf-rotator' ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-zinc-200">
               Rotation
               <select
                 value={rotateDegrees}
                 onChange={(event) => setRotateDegrees(Number(event.target.value))}
-                className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
               >
                 <option value={90}>90°</option>
                 <option value={180}>180°</option>
                 <option value={270}>270°</option>
               </select>
             </label>
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-zinc-200">
               Pages (all or 1,3,5)
               <input
                 type="text"
                 value={rotatePages}
                 onChange={(event) => setRotatePages(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
               />
             </label>
           </div>
@@ -313,52 +313,52 @@ function PdfTools() {
 
         {activeTool === 'pdf-lock' ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-zinc-200">
               Mode
               <select
                 value={lockMode}
                 onChange={(event) => setLockMode(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
               >
                 <option value="lock">Lock (add password)</option>
                 <option value="unlock">Unlock (remove password)</option>
               </select>
             </label>
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-zinc-200">
               Password
               <input
                 type="password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
                 placeholder="Enter password"
               />
             </label>
-            <p className="sm:col-span-2 text-sm text-slate-500">
+            <p className="sm:col-span-2 text-sm text-zinc-400">
               Lock/Unlock uses the backend on port 8001.
             </p>
           </div>
         ) : null}
 
         {activeTool === 'pdf-deleter' ? (
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-zinc-200">
             Pages to delete (e.g. 2,4,5)
             <input
               type="text"
               value={deletePages}
               onChange={(event) => setDeletePages(event.target.value)}
-              className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="mt-2 w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white"
             />
           </label>
         ) : null}
 
         {errorMessage ? (
-          <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700" role="alert">
+          <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300" role="alert">
             {errorMessage}
           </p>
         ) : null}
         {status ? (
-          <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          <p className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
             {status}
           </p>
         ) : null}

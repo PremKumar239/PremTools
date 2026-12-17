@@ -28,6 +28,12 @@ body {
   min-height: 100svh;
 }
 
+input,
+select,
+textarea {
+  color-scheme: dark;
+}
+
 ::selection {
   background: #ffffff;
   color: #0a0a0a;
