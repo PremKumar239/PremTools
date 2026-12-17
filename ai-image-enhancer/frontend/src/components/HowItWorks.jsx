@@ -21,9 +21,9 @@ function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-24">
       <div className="mb-8 max-w-2xl">
-        <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">How it works</h2>
-        <p className="mt-2 text-slate-600">
-          Two tool suites, one simple workflow.
+        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">How it works</h2>
+        <p className="mt-2 text-zinc-400">
+          Upload, enhance, and download.
         </p>
       </div>
 
@@ -31,13 +31,13 @@ function HowItWorks() {
         {STEPS.map((step, index) => (
           <li
             key={step.title}
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+            className="rounded-3xl bg-[#161616] p-5"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-sm font-bold text-black">
               {index + 1}
             </span>
-            <h3 className="mt-4 text-base font-semibold text-slate-900">{step.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.text}</p>
+            <h3 className="mt-4 text-base font-semibold text-white">{step.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400">{step.text}</p>
           </li>
         ))}
       </ol>

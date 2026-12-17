@@ -3,8 +3,8 @@
 :root {
   --brand: #4f46e5;
   --brand-dark: #4338ca;
-  --page: #f8fafc;
-  --ink: #0f172a;
+  --page: #0a0a0a;
+  --ink: #fafafa;
   --muted: #64748b;
   --panel: #ffffff;
   --line: #e2e8f0;
@@ -29,5 +29,6 @@ body {
 }
 
 ::selection {
-  background: #c7d2fe;
+  background: #ffffff;
+  color: #0a0a0a;
 }

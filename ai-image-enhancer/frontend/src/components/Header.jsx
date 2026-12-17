@@ -1,39 +1,34 @@
 function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <a href="#top" className="flex items-center gap-3 no-underline">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white">
-            AI
+    <header className="sticky top-0 z-40 bg-[#0a0a0a]/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+        <a href="#top" className="flex items-center gap-2.5 no-underline">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[11px] font-bold text-black">
+            P
           </span>
-          <span>
-            <span className="block text-base font-semibold text-slate-900 sm:text-lg">
-              PremTools
-            </span>
-            <span className="hidden text-xs text-slate-500 sm:block">
-              Image, PDF & Video utilities
-            </span>
+          <span className="text-sm font-semibold tracking-tight text-white">
+            PremTools
           </span>
         </a>
 
-        <nav className="flex items-center gap-4 text-sm font-medium text-slate-600 sm:gap-6">
-          <a href="#image-tools" className="hover:text-indigo-600">
-            Image Tools
+        <nav className="flex items-center gap-4 text-sm text-zinc-400 sm:gap-6">
+          <a href="#enhance" className="text-white hover:text-white">
+            Enhance
           </a>
-          <a href="#pdf-tools" className="hover:text-indigo-600">
-            PDF Tools
+          <a href="#image-tools" className="hidden hover:text-white sm:inline">
+            Image
           </a>
-          <a href="#video-tools" className="hover:text-indigo-600">
-            Video Tools
+          <a href="#pdf-tools" className="hidden hover:text-white sm:inline">
+            PDF
           </a>
-          <a href="#how-it-works" className="hidden hover:text-indigo-600 md:inline">
-            How it works
+          <a href="#video-tools" className="hidden hover:text-white md:inline">
+            Video
           </a>
-          <a href="#features" className="hidden hover:text-indigo-600 lg:inline">
-            Features
-          </a>
-          <a href="#contact" className="hidden hover:text-indigo-600 sm:inline">
-            Contact
+          <a
+            href="#enhance"
+            className="rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-black hover:bg-zinc-200"
+          >
+            Upload image
           </a>
         </nav>
       </div>
