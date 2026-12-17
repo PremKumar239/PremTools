@@ -1,24 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Button from './Button'
 import { runVideoTool } from '../services/api'
-
-const VIDEO_TOOLS = [
-  { id: 'video-compressor', title: 'Video Compressor', function: 'Reduce video size' },
-  { id: 'video-trimmer', title: 'Video Trimmer', function: 'Cut video clips' },
-  { id: 'video-merger', title: 'Video Merger', function: 'Combine multiple videos' },
-  { id: 'video-to-gif', title: 'Video to GIF', function: 'Convert videos into GIFs' },
-  { id: 'gif-to-mp4', title: 'GIF to MP4', function: 'Convert GIF into video' },
-  { id: 'video-to-mp3', title: 'Video to MP3', function: 'Extract audio' },
-  { id: 'video-rotator', title: 'Video Rotator', function: 'Rotate videos' },
-  { id: 'video-speed', title: 'Video Speed Changer', function: 'Change playback speed' },
-  { id: 'video-resizer', title: 'Video Resizer', function: 'Resize video dimensions' },
-  { id: 'video-thumbnail', title: 'Video Thumbnail Extractor', function: 'Extract video thumbnails' },
-  { id: 'video-mute', title: 'Video Mute Tool', function: 'Remove audio' },
-  { id: 'video-cropper', title: 'Video Cropper', function: 'Crop video frames' },
-  { id: 'video-subtitles', title: 'Video Subtitle Generator', function: 'Generate subtitles' },
-  { id: 'video-format', title: 'Video Format Converter', function: 'Convert MP4, MOV, WebM' },
-  { id: 'audio-extractor', title: 'Audio Extractor', function: 'Extract audio from video' },
-]
+import { VIDEO_TOOLS } from '../toolCatalog'
 
 function FilePicker({ accept, onFile, label = 'Choose file' }) {
   return (
@@ -48,8 +31,7 @@ function downloadBlob(blob, filename) {
   URL.revokeObjectURL(url)
 }
 
-function VideoTools() {
-  const [activeTool, setActiveTool] = useState('video-compressor')
+function VideoTools({ activeTool = 'video-compressor' }) {
   const [file, setFile] = useState(null)
   const [file2, setFile2] = useState(null)
   const [status, setStatus] = useState('')
@@ -72,6 +54,12 @@ function VideoTools() {
     setErrorMessage('')
     setStatus('')
   }
+
+  useEffect(() => {
+    resetMessages()
+    setFile(null)
+    setFile2(null)
+  }, [activeTool])
 
   const runTool = async () => {
     resetMessages()
@@ -109,40 +97,6 @@ function VideoTools() {
 
   return (
     <section id="video-tools" className="scroll-mt-24 space-y-6">
-      <div>
-        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Video Tools</h2>
-        <p className="mt-2 max-w-2xl text-sm text-zinc-400 sm:text-base">
-          Compress, trim, merge, convert, rotate, mute, crop, and extract audio from videos.
-        </p>
-      </div>
-
-      <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#111]">
-        <div className="grid grid-cols-2 border-b border-white/10 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-zinc-500 sm:px-6">
-          <span>Tool</span>
-          <span>Function</span>
-        </div>
-        {VIDEO_TOOLS.map((tool) => (
-          <button
-            key={tool.id}
-            type="button"
-            onClick={() => {
-              setActiveTool(tool.id)
-              resetMessages()
-              setFile(null)
-              setFile2(null)
-            }}
-            className={`grid w-full grid-cols-2 border-b border-white/5 px-4 py-3 text-left text-sm transition last:border-b-0 sm:px-6 ${
-              activeTool === tool.id
-                ? 'bg-white/10 text-white'
-                : 'text-zinc-300 hover:bg-white/5'
-            }`}
-          >
-            <span className="font-semibold">{tool.title}</span>
-            <span className="text-zinc-500">{tool.function}</span>
-          </button>
-        ))}
-      </div>
-
       <div className="space-y-5 rounded-3xl border border-white/10 bg-[#111] p-5 sm:p-6">
         <div>
           <h3 className="text-lg font-semibold text-white">{activeMeta?.title}</h3>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Button from './Button'
 import { lockPdfFile, unlockPdfFile } from '../services/api'
 import {
@@ -14,19 +14,7 @@ import {
   splitPdf,
   wordToPdf,
 } from '../pdf/pdfUtils'
-
-const PDF_TOOLS = [
-  { id: 'pdf-to-word', title: 'PDF to Word', function: 'Convert PDF into DOCX' },
-  { id: 'word-to-pdf', title: 'Word to PDF', function: 'Convert DOCX into PDF' },
-  { id: 'pdf-compressor', title: 'PDF Compressor', function: 'Reduce PDF file size' },
-  { id: 'pdf-merger', title: 'PDF Merger', function: 'Combine multiple PDFs' },
-  { id: 'pdf-splitter', title: 'PDF Splitter', function: 'Extract selected pages' },
-  { id: 'pdf-to-jpg', title: 'PDF to JPG', function: 'Convert pages into images' },
-  { id: 'jpg-to-pdf', title: 'JPG to PDF', function: 'Convert images into PDF' },
-  { id: 'pdf-rotator', title: 'PDF Page Rotator', function: 'Rotate PDF pages' },
-  { id: 'pdf-lock', title: 'PDF Lock/Unlock', function: 'Add or remove PDF passwords' },
-  { id: 'pdf-deleter', title: 'PDF Page Deleter', function: 'Remove unwanted pages' },
-]
+import { PDF_TOOLS } from '../toolCatalog'
 
 function FilePicker({ accept, multiple = false, onFiles, label = 'Choose file' }) {
   return (
@@ -47,8 +35,7 @@ function FilePicker({ accept, multiple = false, onFiles, label = 'Choose file' }
   )
 }
 
-function PdfTools() {
-  const [activeTool, setActiveTool] = useState('pdf-to-word')
+function PdfTools({ activeTool = 'pdf-to-word' }) {
   const [status, setStatus] = useState('')
   const [errorMessage, setErrorMessage] = useState('')
   const [isWorking, setIsWorking] = useState(false)
@@ -68,6 +55,12 @@ function PdfTools() {
     setErrorMessage('')
     setStatus('')
   }
+
+  useEffect(() => {
+    resetMessages()
+    setSingleFile(null)
+    setMultiFiles([])
+  }, [activeTool])
 
   const runTool = async () => {
     resetMessages()
@@ -159,40 +152,6 @@ function PdfTools() {
 
   return (
     <section id="pdf-tools" className="scroll-mt-24 space-y-6">
-      <div>
-        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">PDF Tools</h2>
-        <p className="mt-2 max-w-2xl text-sm text-zinc-400 sm:text-base">
-          Convert, compress, merge, split, rotate, lock, and edit PDF files.
-        </p>
-      </div>
-
-      <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#111]">
-        <div className="grid grid-cols-2 border-b border-white/10 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-zinc-500 sm:px-6">
-          <span>Tool</span>
-          <span>Function</span>
-        </div>
-        {PDF_TOOLS.map((tool) => (
-          <button
-            key={tool.id}
-            type="button"
-            onClick={() => {
-              setActiveTool(tool.id)
-              resetMessages()
-              setSingleFile(null)
-              setMultiFiles([])
-            }}
-            className={`grid w-full grid-cols-2 border-b border-white/5 px-4 py-3 text-left text-sm transition last:border-b-0 sm:px-6 ${
-              activeTool === tool.id
-                ? 'bg-white/10 text-white'
-                : 'text-zinc-300 hover:bg-white/5'
-            }`}
-          >
-            <span className="font-semibold">{tool.title}</span>
-            <span className="text-zinc-500">{tool.function}</span>
-          </button>
-        ))}
-      </div>
-
       <div className="space-y-5 rounded-3xl border border-white/10 bg-[#111] p-5 sm:p-6">
         <div>
           <h3 className="text-lg font-semibold text-white">{activeMeta?.title}</h3>

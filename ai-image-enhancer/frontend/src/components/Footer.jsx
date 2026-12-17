@@ -1,7 +1,7 @@
 function Footer() {
   return (
-    <footer id="contact" className="scroll-mt-24 border-t border-white/10 bg-[#0a0a0a]">
-      <div className="flex flex-col items-center gap-6 px-5 py-10 text-center sm:px-8 lg:px-12 xl:px-16">
+    <footer id="contact" className="mt-16 scroll-mt-24 border-t border-white/10 pt-8 pb-4">
+      <div className="flex flex-col items-center gap-4 text-center">
         <div>
           <p className="text-sm text-zinc-500">Powered by</p>
           <p className="mt-1 text-base font-semibold text-white">Prem Kumar</p>
@@ -20,21 +20,6 @@ function Footer() {
             className="mt-1 block hover:text-white"
           >
             prem@devitytechnologies.com
-          </a>
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-4 border-t border-white/10 pt-4 text-sm text-zinc-500">
-          <a href="#enhance" className="hover:text-white">
-            Enhance
-          </a>
-          <a href="#image-tools" className="hover:text-white">
-            Image Tools
-          </a>
-          <a href="#pdf-tools" className="hover:text-white">
-            PDF Tools
-          </a>
-          <a href="#video-tools" className="hover:text-white">
-            Video Tools
           </a>
         </div>
       </div>

@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
-import HowItWorks from './components/HowItWorks'
-import Features from './components/Features'
 import ImageTools from './components/ImageTools'
 import PdfTools from './components/PdfTools'
 import VideoTools from './components/VideoTools'
+import ToolsSidebar from './components/ToolsSidebar'
 import CompareSlider from './components/CompareSlider'
 import { checkHealth, enhanceImage } from './services/api'
+import {
+  SECTION_DEFAULT_TOOL,
+  SECTION_TOOLS,
+} from './toolCatalog'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png']
 const ALLOWED_EXTENSIONS = ['.jpg', '.jpeg', '.png']
@@ -34,6 +37,8 @@ function formatBytes(size) {
 }
 
 function App() {
+  const [activeSection, setActiveSection] = useState('enhance')
+  const [activeTool, setActiveTool] = useState(SECTION_DEFAULT_TOOL.enhance)
   const [selectedFile, setSelectedFile] = useState(null)
   const [previewUrl, setPreviewUrl] = useState(null)
   const [enhancedUrl, setEnhancedUrl] = useState(null)
@@ -45,6 +50,33 @@ function App() {
   const [scaleFactor, setScaleFactor] = useState(4)
   const [originalSize, setOriginalSize] = useState(null)
   const [enhancedSize, setEnhancedSize] = useState(null)
+
+  const sidebarSection = activeSection === 'enhance' ? 'image' : activeSection
+  const sidebarTools = SECTION_TOOLS[sidebarSection] || SECTION_TOOLS.image
+
+  const handleSectionChange = (section) => {
+    setActiveSection(section)
+    setActiveTool(SECTION_DEFAULT_TOOL[section] || SECTION_DEFAULT_TOOL.image)
+  }
+
+  const handleToolSelect = (toolId) => {
+    setActiveTool(toolId)
+    if (toolId === 'enhance') {
+      setActiveSection('enhance')
+      return
+    }
+    if (SECTION_TOOLS.image.some((tool) => tool.id === toolId)) {
+      setActiveSection('image')
+      return
+    }
+    if (SECTION_TOOLS.pdf.some((tool) => tool.id === toolId)) {
+      setActiveSection('pdf')
+      return
+    }
+    if (SECTION_TOOLS.video.some((tool) => tool.id === toolId)) {
+      setActiveSection('video')
+    }
+  }
 
   useEffect(() => {
     let isMounted = true
@@ -350,28 +382,39 @@ function App() {
     </section>
   )
 
+  const showEnhance =
+    (activeSection === 'enhance' || activeSection === 'image') &&
+    activeTool === 'enhance'
+
   return (
     <div id="top" className="flex min-h-screen flex-col bg-[#0a0a0a] text-white">
-      <Header />
+      <Header activeSection={activeSection} onSectionChange={handleSectionChange} />
 
-      <main className="w-full flex-1 px-5 py-8 sm:px-8 lg:px-12 xl:px-16">
-        {enhancePanel}
+      <div className="flex min-h-0 flex-1">
+        <ToolsSidebar
+          tools={sidebarTools}
+          activeTool={activeTool}
+          onSelect={handleToolSelect}
+        />
 
-        <div className="mt-20 space-y-16">
-          <ImageTools
-            sharedImageUrl={sharedImageUrl}
-            sharedFileName={sharedFileName}
-          />
+        <main className="min-w-0 flex-1 overflow-y-auto px-5 py-8 sm:px-8 lg:px-10">
+          {showEnhance ? enhancePanel : null}
 
-          <PdfTools />
-          <VideoTools />
+          {(activeSection === 'image' || activeSection === 'enhance') &&
+          activeTool !== 'enhance' ? (
+            <ImageTools
+              activeTool={activeTool}
+              sharedImageUrl={sharedImageUrl}
+              sharedFileName={sharedFileName}
+            />
+          ) : null}
 
-          <HowItWorks />
-          <Features />
-        </div>
-      </main>
+          {activeSection === 'pdf' ? <PdfTools activeTool={activeTool} /> : null}
+          {activeSection === 'video' ? <VideoTools activeTool={activeTool} /> : null}
 
-      <Footer />
+          <Footer />
+        </main>
+      </div>
     </div>
   )
 }
